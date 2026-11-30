@@ -35,8 +35,13 @@ function greendawn_breadcrumbs(): void {
 	}
 
 	if ( greendawn_is_rank_math_active() && function_exists( 'rank_math_the_breadcrumbs' ) ) {
+		ob_start();
 		rank_math_the_breadcrumbs();
-		return;
+		$breadcrumbs = ob_get_clean();
+		if ( '' !== trim( $breadcrumbs ) ) {
+			echo $breadcrumbs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped breadcrumb markup from Rank Math.
+			return;
+		}
 	}
 
 	$items = array( array( __( 'Home', 'greendawn' ), home_url( '/' ) ) );
@@ -61,6 +66,7 @@ function greendawn_breadcrumbs(): void {
 	} else {
 		$items[] = array( wp_strip_all_tags( wp_get_document_title() ), '' );
 	}
+	$items = apply_filters( 'greendawn_breadcrumb_items', $items );
 	?>
 	<nav class="breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'greendawn' ); ?>">
 		<ol>

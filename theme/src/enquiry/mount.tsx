@@ -1,7 +1,7 @@
 import { Component, createRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import type { DrawerCampaign, LeadConfig } from './launcher';
+import type { DrawerCampaign, LeadConfig, LeadIntent } from './launcher';
 import { campaignIsActive, campaignPhase } from '../scripts/campaign-phase';
 import { submitCallback } from './transport';
 import { getAdvertisingAttribution } from '../scripts/advertising-attribution';
@@ -13,7 +13,7 @@ type Step = 'intent' | 'context' | 'stage' | 'location' | 'contact' | 'success';
 const contexts: Record<string, string> = { 'ev-charging': 'siteType', power: 'powerReason', aftercare: 'aftercareIssue' };
 const legends: Record<string, string> = { intent: 'What can we help with?', siteType: 'What best describes the site?', aftercareIssue: 'What are you experiencing?', powerReason: 'What’s prompted the enquiry?', projectStage: 'Where are you in the process?' };
 
-interface Handle { open: (opener: HTMLElement, entry: string, campaignId: number) => void; close: () => void }
+interface Handle { open: (opener: HTMLElement, entry: string, campaignId: number, intent?: LeadIntent) => void; close: () => void }
 
 class Boundary extends Component<{ children: ReactNode; fallback: string }, { failed: boolean }> {
 	state = { failed: false };
@@ -34,6 +34,7 @@ function App({ config, transport, handleRef }: { config: LeadConfig; transport: 
 	const [charger, setCharger] = useState<Exclude<LeadConfig['charger'], []>>();
 	const [step, setStep] = useState<Step>('intent');
 	const [grant, setGrant] = useState<DrawerCampaign>();
+	const [entryIntent, setEntryIntent] = useState<LeadIntent>();
 	const [campaignNow, setCampaignNow] = useState(() => Date.now() / 1000);
 	const [history, setHistory] = useState<Step[]>([]);
 	const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -52,7 +53,7 @@ function App({ config, transport, handleRef }: { config: LeadConfig; transport: 
 	const noticePhase = grantNotice && campaignPhase(grantNotice, campaignNow);
 	const support = answers.intent === 'aftercare';
 	const showGrantNotice = (noticePhase === 'live' || noticePhase === 'late')
-		&& !support && step !== 'success' && (step === 'intent' || grant || charger);
+		&& !support && step !== 'success' && (step === 'intent' || grant || charger || (entryIntent === 'ev-charging' && answers.intent === 'ev-charging'));
 	const progress = step === 'success' ? 100 : (steps.indexOf(step) + 1) / steps.length * 100;
 	const stageLabel = { intent: 'Your requirement', context: 'Site details', stage: 'Project stage', location: 'Site location', contact: 'Callback details', success: 'Complete' }[step];
 
@@ -67,11 +68,12 @@ function App({ config, transport, handleRef }: { config: LeadConfig; transport: 
 	function reset(): void {
 		setCharger(undefined); setStep('intent'); setHistory([]); setAnswers({}); setContact({}); setErrors({}); setMessage(''); setDirect(false); setStarted(false);
 		setGrant(undefined);
+		setEntryIntent(undefined);
 		transport.reset();
 	}
 	function close(): void { dialog.current?.close(); }
 	useImperativeHandle(handleRef, () => ({
-		open: (trigger, point, campaignId) => {
+		open: (trigger, point, campaignId, hint) => {
 			opener.current = trigger;
 			entry.current = drawerEntryPoints.find(value => value === point) ?? 'floating-launcher';
 			if (step === 'success') reset();
@@ -84,9 +86,21 @@ function App({ config, transport, handleRef }: { config: LeadConfig; transport: 
 			else if (product) {
 				setGrant(undefined); setAnswers({ intent: 'ev-charging' }); setHistory([]); setDirect(true); setStep('contact');
 			}
+			else if (hint) {
+				setEntryIntent(hint);
+				if (step === 'success' || answers.intent !== hint) {
+					setGrant(undefined); setCharger(undefined); setAnswers({ intent: hint }); setDirect(false);
+					setHistory(['intent']); setStep(contexts[hint] ? 'context' : 'stage'); setErrors({}); setMessage(''); setStarted(false);
+					transport.reset();
+					setContact(Object.fromEntries(Object.entries(contact).filter(([key]) => ['firstName', 'phone', 'email', 'company', 'callbackPreference', 'preferredCallbackTime'].includes(key))));
+				} else if (step === 'intent') {
+					setHistory(['intent']); setStep(contexts[hint] ? 'context' : 'stage');
+				}
+			}
 			dialog.current?.showModal();
 			document.body.classList.add('lead-capture-open'); setOpened(true);
-			emit('lead_tool_opened', product || campaign ? { intent: 'ev-charging' } : answers);
+			emit('lead_tool_opened', product || campaign ? { intent: 'ev-charging' } : hint ? { intent: hint } : answers);
+			if (hint && !product && !campaign && (step === 'success' || answers.intent !== hint)) emit('lead_intent_selected', { intent: hint });
 			if (product || campaign) startCallback({ intent: 'ev-charging' }, step === 'success');
 		}, close,
 	}));
@@ -105,7 +119,7 @@ function App({ config, transport, handleRef }: { config: LeadConfig; transport: 
 	function startCallback(values = answers, force = false): void { if (force || !started) { emit('lead_callback_started', values); setStarted(true); } }
 	function choose(name: string, value: string): void {
 		const next = { ...answers, [name]: value };
-		if (name === 'intent') { setGrant(undefined); setDirect(false); delete next.siteType; delete next.aftercareIssue; delete next.powerReason; }
+		if (name === 'intent') { setGrant(undefined); setEntryIntent(undefined); setDirect(false); delete next.siteType; delete next.aftercareIssue; delete next.powerReason; }
 		setAnswers(next);
 		if (name === 'intent') { emit('lead_intent_selected', next); go(contexts[value] ? 'context' : 'stage'); }
 		else go(name === 'projectStage' ? 'location' : 'stage');
@@ -239,9 +253,9 @@ export function mountLeadCapture(element: HTMLElement, transport: HTMLFormElemen
 	const fallback = config.fallbackUrl;
 	flushSync(() => root.render(<Boundary fallback={fallback}><App config={config} transport={transport} handleRef={handle} /></Boundary>));
 	return {
-		open: (trigger: HTMLElement, entry: string, campaignId: number) => {
+		open: (trigger: HTMLElement, entry: string, campaignId: number, intent?: LeadIntent) => {
 			if (!handle.current) throw new Error('Callback form is unavailable');
-			handle.current.open(trigger, entry, campaignId);
+			handle.current.open(trigger, entry, campaignId, intent);
 		},
 		close: () => handle.current?.close(),
 		destroy: () => root.unmount(),

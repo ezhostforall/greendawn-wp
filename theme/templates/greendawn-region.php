@@ -30,6 +30,7 @@ while ( have_posts() ) :
 						'action'      => 'enquiry',
 						'label'       => $greendawn_data['cta_label'] ?? '',
 						'entry_point' => 'hero',
+						'intent'      => 'ev-charging',
 					),
 				)
 			);

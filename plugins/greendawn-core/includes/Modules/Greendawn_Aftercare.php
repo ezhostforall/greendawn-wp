@@ -152,9 +152,9 @@ final class Greendawn_Aftercare implements Module_Interface {
 			'name'          => 'greendawn_aftercare_posts',
 			'label'         => __( 'Related articles — drag to reorder', 'greendawn' ),
 			'type'          => 'relationship',
-			'post_type'     => array( 'post' ),
+			'post_type'     => array( 'post', Guides::TYPE ),
 			'post_status'   => array( 'publish' ),
-			'filters'       => array( 'search' ),
+			'filters'       => array( 'search', 'post_type' ),
 			'elements'      => array( 'featured_image' ),
 			'return_format' => 'id',
 			'instructions'  => __( 'Select published articles in display order. Clear the selection to omit the article section.', 'greendawn' ),
@@ -310,7 +310,7 @@ final class Greendawn_Aftercare implements Module_Interface {
 			}
 			if ( 'relationship' === $field['type'] ) {
 				$query = array(
-					'post_type'      => $field['post_type'][0],
+					'post_type'      => $field['post_type'],
 					'post_status'    => 'publish',
 					'has_password'   => false,
 					'posts_per_page' => -1,

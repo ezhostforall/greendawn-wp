@@ -23,11 +23,11 @@ function greendawn_about_field( string $name, $fallback = '' ) {
 /**
  * Returns published relationship records in the editor-selected order.
  *
- * @param mixed  $selected Selected IDs.
- * @param string $type Allowed post type.
+ * @param mixed        $selected Selected IDs.
+ * @param string|array $type Allowed post type or types.
  * @return WP_Post[]
  */
-function greendawn_page_records( $selected, string $type ): array {
+function greendawn_page_records( $selected, string|array $type ): array {
 	if ( ! is_array( $selected ) ) {
 		return array();
 	}

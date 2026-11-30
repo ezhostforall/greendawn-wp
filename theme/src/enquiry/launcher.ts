@@ -1,6 +1,9 @@
 import './lead-capture.css';
 import type { CampaignTimeline } from '../scripts/campaign-phase';
 
+export type LeadIntent = 'ev-charging' | 'power' | 'solar-battery' | 'aftercare' | 'unsure';
+const intents: readonly LeadIntent[] = ['ev-charging', 'power', 'solar-battery', 'aftercare', 'unsure'];
+
 export interface DrawerCampaign extends CampaignTimeline {
 	id: number;
 	drawer_title: string;
@@ -73,7 +76,8 @@ if (component && transport && mount && typeof HTMLDialogElement !== 'undefined')
 				if (mobile && toggle?.getAttribute('aria-expanded') === 'true') toggle.click();
 				const popupLink = trigger.closest('[data-gd-campaign-popup]')
 					? document.querySelector<HTMLElement>('[data-gd-campaign-bar-link], .lead-capture__launcher') : null;
-				app.open((mobile && toggle ? toggle : popupLink) ?? trigger, trigger.dataset.leadEntryPoint ?? 'floating-launcher', Number(trigger.dataset.leadCampaign ?? 0));
+				const intent = intents.find(value => value === trigger.dataset.leadIntent && Object.hasOwn(config.choices.intent ?? {}, value));
+				app.open((mobile && toggle ? toggle : popupLink) ?? trigger, trigger.dataset.leadEntryPoint ?? 'floating-launcher', Number(trigger.dataset.leadCampaign ?? 0), intent);
 			}).catch(() => {
 				loading = undefined;
 				if (lifecycle.signal.aborted) return;

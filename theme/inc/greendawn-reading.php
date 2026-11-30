@@ -89,7 +89,7 @@ function greendawn_component_icon( $name ): string {
 
 /**
  * Optional enquiry action uses the existing drawer launcher and a real fallback URL.
- * Intent is a validated markup contract; PR4 will connect intent preselection.
+ * Validated intent hints preselect the existing shared enquiry journey.
  *
  * @param array  $args Component/CTA arguments.
  * @param string $default_point Existing drawer entry-point fallback.

@@ -60,7 +60,15 @@ while ( have_posts() ) :
 								<aside class="gd-guides-prompt">
 									<h2><?php echo esc_html( $greendawn_data['enquiry_heading'] ); ?></h2>
 									<?php echo greendawn_page_prose( $greendawn_data['enquiry_copy'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted prose. ?>
-									<?php $greendawn_action = greendawn_component_cta( array( 'action' => 'enquiry' ), 'services' ); ?>
+									<?php
+									$greendawn_action = greendawn_component_cta(
+										array(
+											'action' => 'enquiry',
+											'intent' => 'ev-charging',
+										),
+										'services'
+									);
+									?>
 									<a class="gd-home-button" href="<?php echo esc_url( $greendawn_action['url'] ); ?>"<?php echo $greendawn_action['attributes']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed escaped launcher attributes. ?>><?php echo esc_html( ! empty( $greendawn_data['cta_label'] ) ? $greendawn_data['cta_label'] : __( 'Discuss your site', 'greendawn' ) ); ?></a>
 								</aside>
 							<?php endif; ?>

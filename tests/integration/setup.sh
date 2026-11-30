@@ -536,3 +536,13 @@ wp eval-file /tmp/guides-templates.php seed
 wp eval-file /tmp/guides-templates.php without-scf --skip-plugins=secure-custom-fields
 wp eval-file /tmp/guides-templates.php without-core --skip-plugins=greendawn-core
 wp plugin deactivate secure-custom-fields
+
+# Optional SEO is exercised with its real plugin, isolated from plugin-absent browser tests.
+wp plugin install seo-by-rank-math --version=1.0.283 --activate
+wp plugin activate secure-custom-fields
+# Initialise native plugin settings, then isolate activation to individual browser contexts.
+docker cp tests/integration/guides-integration.php "$container_id:/tmp/guides-integration.php"
+wp eval-file /tmp/guides-integration.php
+wp plugin deactivate secure-custom-fields seo-by-rank-math
+"${compose[@]}" exec -T wordpress mkdir -p /var/www/html/wp-content/mu-plugins
+docker cp tests/fixtures/guides-integration.php "$container_id:/var/www/html/wp-content/mu-plugins/guides-integration.php"

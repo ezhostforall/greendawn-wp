@@ -30,7 +30,10 @@ update_post_meta( $page_id, 'greendawn_about_posts', $selected );
 update_post_meta( $page_id, 'greendawn_about_team_members', array() );
 
 // Approved legacy slugs also resolve when content has migrated into the new CPT.
-$migrated = wp_insert_post( array( 'post_type' => Guides::TYPE, 'post_status' => 'publish', 'post_name' => 'ev-charger-earthing', 'post_title' => 'Temporary migrated guide' ) );
+$migrated = wp_insert_post( array( 'post_type' => Guides::TYPE, 'post_status' => 'draft', 'post_name' => 'ev-charger-earthing', 'post_title' => 'Temporary migrated guide' ) );
+wp_set_object_terms( $migrated, array( $fixture['topics']['template-power'] ), Guides::TAXONOMY );
+Guide_Content::write( $migrated, Guide_Content::read( $fixture['guides'][1] ) );
+wp_update_post( array( 'ID' => $migrated, 'post_status' => 'publish' ) );
 $unset_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Temporary unset selectors' ) );
 foreach ( array( 'About', 'Workplace', 'Fleet', 'Public_Charging', 'Aftercare' ) as $class ) {
 	$class = '\\Greendawn_Core\\Modules\\Greendawn_' . $class;

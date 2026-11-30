@@ -22,6 +22,7 @@ async function contact(page: Page) {
 	return drawer;
 }
 async function reachContact(page: Page) {
+	await expect(page.locator('.lead-capture__launcher')).toBeVisible();
 	await page.locator('main .gd-cta-band [data-lead-capture-open]').click();
 	const drawer = page.getByRole('dialog', { name: 'Request a callback' });
 	await drawer.getByRole('button', { name: 'Fleet / depot', exact: true }).click();
@@ -157,6 +158,7 @@ test('featured notices remain global on the new templates and wait for a Guide d
 		await page.goto(path);
 		await expect(page.getByRole('complementary', { name: 'Featured campaign' })).toBeVisible();
 		const popup = page.getByRole('dialog', { name: 'Two dates to plan around.' });
+		await expect(page.locator('.lead-capture__launcher')).toBeVisible();
 		await page.locator('main .gd-cta-band [data-lead-capture-open]').click();
 		const drawer = page.getByRole('dialog', { name: 'Request a callback' });
 		await expect(drawer.locator('.lead-capture__campaign')).toBeVisible();
@@ -179,6 +181,7 @@ test('featured notices remain global on the new templates and wait for a Guide d
 
 test('unknown intent hints are ignored and a preselected journey can return to the normal chooser', async ({ page }) => {
 	await page.goto('/guides/template-guide-1/');
+	await expect(page.locator('.lead-capture__launcher')).toBeVisible();
 	const trigger = page.locator('main .gd-cta-band [data-lead-capture-open]');
 	await trigger.evaluate(element => element.setAttribute('data-lead-intent', 'untrusted-value'));
 	await trigger.click();

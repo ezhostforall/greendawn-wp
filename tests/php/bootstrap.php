@@ -14,8 +14,13 @@ require_once GREENDAWN_DIR . '/inc/vite.php';
 if ( ! class_exists( 'WP_Error' ) ) {
 	class WP_Error {
 		private string $code;
+		private string $message;
 		public function __construct( string $code, string $message = '' ) {
 			$this->code = $code;
+			$this->message = $message;
+		}
+		public function get_error_message(): string {
+			return $this->message;
 		}
 		public function get_error_code(): string {
 			return $this->code;

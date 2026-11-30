@@ -68,3 +68,7 @@ Merge PR5 after its checks pass, build the matching candidate, install theme and
 ## Maintaining the pack
 
 The canonical source is `content/guides/greendawn-guides.json`, derived from the reviewed 27 November 2026 copy deck with provenance and exclusions recorded. After an approved content edit, run `pnpm guides:generate`, then `pnpm guides:check` and the import tests. The compiler reads the installed PHP field definitions; generated XML and the manifest must be committed together. PHP with DOM is needed for validation. Do not edit generated XML independently.
+
+## Upload troubleshooting
+
+The complete XML is about 131 KB, below the importer's 2 MB package limit. Preflight distinguishes a wrong filename extension, an empty or oversized file, PHP's upload errors, and an unavailable temporary HTTP upload. A PHP error is a hosting/upload failure, rather than proof that the XML exceeds the importer limit. Retain the exact error text and code when reporting a problem. No temporary server paths are shown. The same nonce, administrator permissions, genuine-HTTP-upload check, bounded read and strict XML validation still apply.

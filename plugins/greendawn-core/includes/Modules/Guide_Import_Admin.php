@@ -65,11 +65,19 @@ final class Guide_Import_Admin {
 				$previous = $this->importer->batch( $id );
 				$package  = is_wp_error( $previous ) ? $previous : $previous['package'];
 			} else {
-				$file = $_FILES['package'] ?? array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Uploaded bytes are parsed and strictly validated below.
-				if ( ! isset( $file['tmp_name'], $file['name'], $file['size'], $file['error'] ) || UPLOAD_ERR_OK !== $file['error'] || $file['size'] > Guide_Import_Package::MAX_BYTES || 'xml' !== strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
-					wp_die( esc_html__( 'Choose an XML upload under 2 MB.', 'greendawn' ) );
+				$file  = $_FILES['package'] ?? array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Uploaded bytes are parsed and strictly validated below.
+				$error = self::upload_error( $file );
+				if ( $error ) {
+					wp_die(
+						esc_html( $error->get_error_message() ),
+						'',
+						array(
+							'response'  => 400,
+							'back_link' => true,
+						)
+					);
 				}
-				$package = Guide_Import_Package::parse( file_get_contents( $file['tmp_name'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Verified PHP upload only; no arbitrary filesystem or remote path.
+				$package = Guide_Import_Package::parse( file_get_contents( $file['tmp_name'], false, null, 0, Guide_Import_Package::MAX_BYTES + 1 ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Verified PHP upload only; no arbitrary filesystem or remote path.
 			}
 			if ( is_wp_error( $package ) ) {
 				wp_die( esc_html( $package->get_error_message() ) );
@@ -103,6 +111,73 @@ final class Guide_Import_Admin {
 			)
 		);
 		exit;
+	}
+
+	/**
+	 * Explain the actual upload failure while retaining every file validation guard.
+	 *
+	 * @param mixed $file PHP upload metadata, never an arbitrary readable file.
+	 */
+	private static function upload_error( $file ): ?\WP_Error {
+		if ( ! is_array( $file ) || ! isset( $file['error'] ) ) {
+			return new \WP_Error( 'greendawn_upload_missing', __( 'No file was received. Select the XML file again and retry preflight.', 'greendawn' ) );
+		}
+		if ( ! is_int( $file['error'] ) ) {
+			return new \WP_Error( 'greendawn_upload_metadata', __( 'The upload metadata is invalid. Select a single XML file and retry.', 'greendawn' ) );
+		}
+		$messages = array(
+			UPLOAD_ERR_INI_SIZE   => sprintf(
+				/* translators: %s: the configured PHP upload limit. */
+				__( 'PHP rejected the file because it exceeds the hosting upload limit (%s; upload error 1). This is separate from the importer’s 2 MB limit.', 'greendawn' ),
+				(string) ini_get( 'upload_max_filesize' )
+			),
+			UPLOAD_ERR_FORM_SIZE  => __( 'A form upload limit rejected the file (PHP upload error 2). The importer accepts XML files up to 2 MB.', 'greendawn' ),
+			UPLOAD_ERR_PARTIAL    => __( 'Only part of the file reached the server (PHP upload error 3). Select the XML file again and retry.', 'greendawn' ),
+			UPLOAD_ERR_NO_FILE    => __( 'No file was received (PHP upload error 4). Select the XML file again and retry preflight.', 'greendawn' ),
+			UPLOAD_ERR_NO_TMP_DIR => __( 'PHP has no temporary upload folder (upload error 6). Ask your hosting provider to check PHP file uploads.', 'greendawn' ),
+			UPLOAD_ERR_CANT_WRITE => __( 'PHP could not write the uploaded file (upload error 7). Ask your hosting provider to check temporary upload storage and disk space.', 'greendawn' ),
+			UPLOAD_ERR_EXTENSION  => __( 'A server-side PHP extension stopped the upload (upload error 8). Ask your hosting provider to check its upload filters.', 'greendawn' ),
+		);
+		if ( UPLOAD_ERR_OK !== $file['error'] ) {
+			return new \WP_Error(
+				'greendawn_upload_php',
+				$messages[ $file['error'] ] ?? sprintf(
+					/* translators: %d: the PHP upload error code. */
+					__( 'PHP reported upload error %d. Ask your hosting provider to check upload handling.', 'greendawn' ),
+					$file['error']
+				)
+			);
+		}
+		if ( ! isset( $file['name'], $file['tmp_name'], $file['size'] ) || ! is_string( $file['name'] ) || ! is_string( $file['tmp_name'] ) || ! is_int( $file['size'] ) || $file['size'] < 0 ) {
+			return new \WP_Error( 'greendawn_upload_metadata', __( 'The upload metadata is invalid. Select a single XML file and retry.', 'greendawn' ) );
+		}
+		if ( $file['size'] > Guide_Import_Package::MAX_BYTES ) {
+			return new \WP_Error(
+				'greendawn_upload_size',
+				sprintf(
+					/* translators: %d: uploaded file size in bytes. */
+					__( 'The selected file is %d bytes. Choose an XML file no larger than 2 MB.', 'greendawn' ),
+					$file['size']
+				)
+			);
+		}
+		if ( 'xml' !== strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) ) {
+			return new \WP_Error(
+				'greendawn_upload_extension',
+				sprintf(
+					/* translators: %s: the filename received from the browser. Escaped when displayed. */
+					__( 'The filename must end in .xml. The browser sent: %s', 'greendawn' ),
+					$file['name']
+				)
+			);
+		}
+		if ( ! $file['size'] ) {
+			return new \WP_Error( 'greendawn_upload_empty', __( 'The uploaded XML file is empty. Download the content pack again and select that file.', 'greendawn' ) );
+		}
+		if ( ! is_uploaded_file( $file['tmp_name'] ) || ! is_readable( $file['tmp_name'] ) ) {
+			return new \WP_Error( 'greendawn_upload_receipt', __( 'PHP could not verify a readable temporary HTTP upload. Select the file again; if this repeats, ask your hosting provider to check temporary upload handling.', 'greendawn' ) );
+		}
+		return null;
 	}
 
 	/**

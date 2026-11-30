@@ -244,8 +244,9 @@ final class Guide_Import implements Module_Interface {
 		}
 		$importer_file    = WP_PLUGIN_DIR . '/wordpress-importer/wordpress-importer.php';
 		$importer_version = is_readable( $importer_file ) ? get_file_data( $importer_file, array( 'version' => 'Version' ) )['version'] : '';
-		if ( '0.9.4' !== $importer_version ) {
-			$batch['errors'][] = 'Install WordPress Importer 0.9.4, the version verified for this adapter.'; }
+		if ( ! in_array( $importer_version, array( '0.9.4', '0.9.7' ), true ) ) {
+			$batch['errors'][] = 'Install a verified WordPress Importer version (0.9.7 or 0.9.4). Detected: ' . ( $importer_version ? $importer_version : 'not installed' );
+		}
 		$claimed = array();
 		foreach ( $package['records'] as $key => $record ) {
 			if ( 'media' === $record['kind'] ) {

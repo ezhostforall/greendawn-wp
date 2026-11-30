@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 test('a reviewed migration redirect preserves advertising and UTM query parameters', async ({ page, request, baseURL }) => {
 	await page.context().addCookies([{ name: 'gd_test_import_redirect', value: '1', url: baseURL! }]);
@@ -53,4 +54,24 @@ test('the administrator can preflight and stage real WXR drafts while the existi
 	await expect(page.locator('main h1')).toHaveText('EV charging guides for businesses');
 	await expect(page.locator('.gd-guides-results .gd-guide-card')).toHaveCount(previousCards.length);
 	expect(await page.locator('.gd-guides-results .gd-guide-card').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(previousCards);
+});
+
+
+test('preflight distinguishes invalid filenames and accepts the complete 131 KB XML upload', async ({ page, baseURL }) => {
+	test.skip(baseURL !== 'http://localhost:8080', 'Uploads are limited to the disposable fixture.');
+	await page.goto('/wp-login.php');
+	await page.locator('#user_login').fill('admin'); await page.locator('#user_pass').fill('local-test-only');
+	await page.locator('#wp-submit').click(); await page.waitForURL('**/wp-admin/**');
+	await page.context().addCookies([{ name: 'gd_test_scf', value: '1', url: baseURL! }]);
+	const tool = '/wp-admin/tools.php?page=greendawn-guides-import';
+	const file = path.resolve('content/guides/import/Greendawn_Guides_Content.xml');
+	await page.goto(tool);
+	await page.getByLabel('Pilot or full WXR package').setInputFiles({ name: 'Guides.xml.txt', mimeType: 'text/xml', buffer: readFileSync(file) });
+	await page.getByRole('button', { name: 'Run read-only preflight', exact: true }).click();
+	await expect(page.locator('body')).toContainText('The filename must end in .xml. The browser sent: Guides.xml.txt');
+	await page.goto(tool);
+	await page.getByLabel('Pilot or full WXR package').setInputFiles(file);
+	await page.getByRole('button', { name: 'Run read-only preflight', exact: true }).click();
+	await expect(page.getByRole('heading', { name: 'Batch report', exact: true })).toBeVisible();
+	await expect(page.locator('tr').filter({ has: page.locator('code', { hasText: 'guide:G12' }) })).toBeVisible();
 });

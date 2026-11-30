@@ -4,9 +4,9 @@ Greendawn Core owns the Guides content model. This increment adds registration, 
 
 ## Registration and routes
 
-- `gdguide`: public singles under `/guides/{slug}/`, no archive, Page capabilities, title/revisions/custom-field support, no body editor or REST endpoint.
+- `gdguide`: public singles under `/guidance/{slug}/`, no archive, Page capabilities, title/revisions/custom-field support, no body editor or REST endpoint.
 - `gdguide_topic`: hierarchical editor taxonomy, Page editing capabilities, no public topic archives. Assign topics through the native taxonomy box; the SCF primary topic must be one of those assignments at publication.
-- The ordinary Page owns `/guides/`. Published/private legacy child Pages retain their routes through a scoped request adapter. A Guide cannot publish over a published/private/scheduled child Page; a child Page cannot publish over a public/private/scheduled Guide. Draft conflicts must still be resolved in the later content-import preflight.
+- The ordinary Page owns `/guidance/`. Published/private legacy child Pages retain their routes through a scoped request adapter. A Guide cannot publish over a published/private/scheduled child Page; a child Page cannot publish over a public/private/scheduled Guide. Draft conflicts must still be resolved in the later content-import preflight.
 - Rewrites refresh once using the non-autoloaded `greendawn_core_guides_rewrite_version` marker. Registration does not allocate slugs, provision terms, convert Posts or move Pages.
 
 The field groups for the future `templates/greendawn-guides.php` and `templates/greendawn-region.php` Page templates are installed in advance. PR1 does not register missing theme templates as selectable options. Existing Page editing screens are unchanged unless explicitly assigned one of these templates.

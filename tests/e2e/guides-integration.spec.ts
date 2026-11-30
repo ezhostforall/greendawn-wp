@@ -3,7 +3,7 @@ import { mockComplianz } from './helpers/complianz';
 
 type Entity = { '@type'?: string | string[]; '@id'?: string; [key: string]: unknown };
 type AnalysisWindow = Window & { wp: { hooks: { applyFilters(name: string, value: string): string } }; RankMathACFAnalysis?: object };
-const paths = ['/guides/', '/guides/template-guide-1/', '/template-region/'] as const;
+const paths = ['/guidance/', '/guidance/template-guide-1/', '/template-region/'] as const;
 async function seo(page: Page, baseURL: string | undefined, editor = false) {
 	await page.context().addCookies([{ name: 'gd_test_rankmath', value: '1', url: baseURL! }, ...(editor ? [{ name: 'gd_test_scf', value: '1', url: baseURL! }] : [])]);
 }
@@ -49,7 +49,7 @@ test('real Rank Math supplies one corporate graph for each reading template', as
 			expect(primary.publisher).toEqual(primary.author);
 			expect(primary.citation).toEqual(['https://www.gov.uk/']);
 			expect(entities.find(entity => hasType(entity, 'WebPage'))).not.toHaveProperty('lastReviewed');
-			await expect(page.locator('.breadcrumbs a[href$="/guides/"], .rank-math-breadcrumb a[href$="/guides/"]')).toHaveCount(1);
+			await expect(page.locator('.breadcrumbs a[href$="/guidance/"], .rank-math-breadcrumb a[href$="/guidance/"]')).toHaveCount(1);
 		}
 		if (type === 'Service') {
 			expect(primary.areaServed).toEqual({ '@type': 'AdministrativeArea', name: 'Midlands' });
@@ -62,25 +62,25 @@ test('real Rank Math supplies one corporate graph for each reading template', as
 
 test('SEO overrides, genuine review dates and filtered-hub restrictions retain native Rank Math behaviour', async ({ page, baseURL }) => {
 	await seo(page, baseURL);
-	await page.goto('/guides/template-guide-2/');
+	await page.goto('/guidance/template-guide-2/');
 	await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', 'Manually written integration description.');
-	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${baseURL}/guides/manual-canonical/`);
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${baseURL}/guidance/manual-canonical/`);
 	const entities = await graph(page);
 	expect(entities.find(entity => hasType(entity, 'WebPage'))).toHaveProperty('lastReviewed', '2026-10-01');
-	expect(entities.find(entity => hasType(entity, 'Article'))?.['@id']).toBe(`${baseURL}/guides/manual-canonical/#article`);
+	expect(entities.find(entity => hasType(entity, 'Article'))?.['@id']).toBe(`${baseURL}/guidance/manual-canonical/#article`);
 	for (const query of ['guide_search=power', 'guide_topic=template-power', 'guide_page=2']) {
-		await page.goto(`/guides/?${query}`);
+		await page.goto(`/guidance/?${query}`);
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 		// Rank Math itself suppresses the HTML canonical tag on noindex pages.
 		await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-		expect((await graph(page)).find(entity => hasType(entity, 'CollectionPage'))?.url).toBe(`${baseURL}/guides/`);
+		expect((await graph(page)).find(entity => hasType(entity, 'CollectionPage'))?.url).toBe(`${baseURL}/guidance/`);
 	}
 });
 
 test('plugin-absent breadcrumbs still use the real hub without introducing SEO output', async ({ page }) => {
-	await page.goto('/guides/template-guide-1/');
+	await page.goto('/guidance/template-guide-1/');
 	await expect(page.locator('script.rank-math-schema, meta[name="description"]')).toHaveCount(0);
-	await expect(page.locator('.breadcrumbs a[href$="/guides/"], .rank-math-breadcrumb a[href$="/guides/"]')).toHaveCount(1);
+	await expect(page.locator('.breadcrumbs a[href$="/guidance/"], .rank-math-breadcrumb a[href$="/guidance/"]')).toHaveCount(1);
 });
 
 test('the real SCF/Rank Math analyser includes nested visible content once and refreshes edited values', async ({ page, baseURL }) => {
@@ -110,7 +110,7 @@ test('legacy article tracks render mixed Posts and Guides with public order and 
 	await expect(cards.locator('h3')).toHaveText(['Template charging guide 03', 'Integration native article', 'Template site power guide']);
 	await expect(page.locator('.gd-article-track .gd-guide-card')).toHaveCount(2);
 	await expect(page.locator('.gd-guide-card').first()).toHaveCSS('display', 'flex');
-	await expect(page.locator('.gd-article-track .gd-guide-card').first()).toHaveAttribute('href', /\/guides\/template-guide-3\/$/);
+	await expect(page.locator('.gd-article-track .gd-guide-card').first()).toHaveAttribute('href', /\/guidance\/template-guide-3\/$/);
 });
 
 test('reading CTAs preselect EV charging, preserve the same journey and clear a different project intent', async ({ page }) => {
@@ -137,7 +137,7 @@ test('reading CTAs preselect EV charging, preserve the same journey and clear a 
 for (const marketing of [false, true]) {
 	test(`Guide CF7 submission retains the existing attribution and conversion boundary (marketing ${marketing})`, async ({ page }) => {
 		await mockComplianz(page, { statistics: true, marketing });
-		await page.goto('/guides/template-guide-1/?utm_source=search&utm_medium=cpc&utm_campaign=guides&gclid=Guide-Google&msclkid=Guide-Microsoft');
+		await page.goto('/guidance/template-guide-1/?utm_source=search&utm_medium=cpc&utm_campaign=guides&gclid=Guide-Google&msclkid=Guide-Microsoft');
 		await reachContact(page);
 		const drawer = await contact(page);
 		const submitted = page.waitForRequest(request => request.method() === 'POST' && request.url().includes('/contact-forms/') && request.url().endsWith('/feedback'));
@@ -183,7 +183,7 @@ test('featured notices remain global on the new templates and wait for a Guide d
 
 
 test('unknown intent hints are ignored and a preselected journey can return to the normal chooser', async ({ page }) => {
-	await page.goto('/guides/template-guide-1/');
+	await page.goto('/guidance/template-guide-1/');
 	await expect(page.locator('.lead-capture__launcher')).toBeVisible();
 	const trigger = page.locator('main .gd-cta-band [data-lead-capture-open]');
 	await trigger.evaluate(element => element.setAttribute('data-lead-intent', 'untrusted-value'));

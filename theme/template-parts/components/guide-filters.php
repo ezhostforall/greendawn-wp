@@ -6,7 +6,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$greendawn_action        = esc_url( $args['url'] ?? home_url( '/guides/' ) );
+$greendawn_action        = esc_url( $args['url'] ?? home_url( '/guidance/' ) );
 $greendawn_query         = greendawn_component_text( $args['query'] ?? '' );
 $greendawn_encoded_query = rawurlencode( $greendawn_query );
 $greendawn_active        = sanitize_title( greendawn_component_text( $args['topic'] ?? '' ) );

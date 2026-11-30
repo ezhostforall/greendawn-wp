@@ -559,3 +559,9 @@ wp plugin deactivate secure-custom-fields
 # CLI seeding runs as root in this disposable container; browser uploads run as
 # Apache's www-data user. Give only the generated uploads tree its web ownership.
 "${compose[@]}" exec -T wordpress chown -R www-data:www-data /var/www/html/wp-content/uploads
+
+# Exact Guidance/Insights routes, with category-based native Post regressions.
+docker cp tests/fixtures/editorial-routes.php "$container_id:/var/www/html/wp-content/plugins/editorial-routes-test-fixture.php"
+wp plugin activate editorial-routes-test-fixture
+docker cp tests/integration/editorial-routes.php "$container_id:/tmp/editorial-routes.php"
+wp eval-file /tmp/editorial-routes.php

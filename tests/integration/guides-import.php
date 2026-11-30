@@ -50,7 +50,7 @@ $pilot_xml = file_get_contents( $pilot_path ); $full_xml = file_get_contents( $f
 $admin = get_user_by( 'login', 'admin' )->ID; wp_set_current_user( $admin );
 $engine = Guide_Import::instance(); $cleanup = array(); $batch_ids = array(); $temporary_files = array();
 $index_before = get_option( 'greendawn_core_guide_import_batches', array() );
-$hub = get_page_by_path( 'guides' )->ID; $hub_before = greendawn_import_snapshot( $hub );
+$hub = get_page_by_path( 'guidance' )->ID; $hub_before = greendawn_import_snapshot( $hub );
 $redirects_before = get_option( 'greendawn_core_guides_redirects', array() );
 try {
 	set_error_handler( static function ( $severity, $message, $file, $line ) { if ( error_reporting() & $severity ) { throw new ErrorException( $message, 0, $severity, $file, $line ); } return false; } );
@@ -59,6 +59,7 @@ try {
 	greendawn_import_check( is_wp_error( Guide_Import_Package::parse( '<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]><rss>&x;</rss>' ) ), 'External XML entity accepted.' );
 	foreach ( array(
 		static function ( $data ) { $data['schema'] = '999'; return $data; },
+		static function ( $data ) { $data['path'] = '/guides/can-my-building-handle-ev-charging/'; return $data; },
 		static function ( $data ) { $data['fields']['sections'][0]['unknown_row_key'] = 'bad'; return $data; },
 		static function ( $data ) { $data['fields']['image'] = 1; return $data; },
 		static function ( $data ) { $data['key'] = array( 'not-text' ); return $data; },

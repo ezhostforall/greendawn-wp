@@ -96,9 +96,9 @@ test('the branded homepage renders its sections in order without JavaScript', as
 			]);
 			await expect(main.locator('#projects').getByRole('link', { name: 'Explore our project experience' })).toHaveAttribute('href', `${baseURL}/gallery/`);
 			await expect(main.getByRole('link', { name: 'Discuss a site survey' })).toHaveAttribute('href', /\/about\/$/);
-			await expect(main.locator('#surveys').getByRole('link', { name: 'What a technical survey should establish' })).toHaveAttribute('href', /\/guides\/greendawn-ev-charging-survey-pre-installation-guide\/$/);
-			await expect(main.getByRole('link', { name: 'Understand AC and DC charging' })).toHaveAttribute('href', /\/guides\/ac-vs-dc-ev-charging\/$/);
-			await expect(main.getByRole('link', { name: 'Explore site power planning' })).toHaveAttribute('href', /\/guides\/can-my-building-handle-ev-charging\/$/);
+			await expect(main.locator('#surveys').getByRole('link', { name: 'What a technical survey should establish' })).toHaveAttribute('href', /\/guidance\/greendawn-ev-charging-survey-pre-installation-guide\/$/);
+			await expect(main.getByRole('link', { name: 'Understand AC and DC charging' })).toHaveAttribute('href', /\/guidance\/ac-vs-dc-ev-charging\/$/);
+			await expect(main.getByRole('link', { name: 'Explore site power planning' })).toHaveAttribute('href', /\/guidance\/can-my-building-handle-ev-charging\/$/);
 			await expect(main.locator('.gd-hero').getByRole('link', { name: 'Discuss your site' })).toHaveAttribute('href', /\/about\/$/);
 			await expect(main.getByRole('link', { name: 'Explore our projects' })).toHaveAttribute('href', `${baseURL}/gallery/`);
 			const delivery = main.getByText('Commercial delivery', { exact: true });
@@ -489,7 +489,7 @@ test('insights match the curated guide layout on mobile, tablet and desktop with
 			]);
 			await expect(insights.getByRole('link', { name: 'Browse commercial charging guidance' })).toHaveAttribute('href', `${baseURL}/blog/`);
 			expect(await cards.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))).toEqual([
-				`${baseURL}/guides/load-balancing-explained/`, `${baseURL}/guides/greendawn-ev-charging-survey-pre-installation-guide/`, `${baseURL}/guides/transitioning-to-electric-fleets/`,
+				`${baseURL}/guides/load-balancing-explained/`, `${baseURL}/guidance/greendawn-ev-charging-survey-pre-installation-guide/`, `${baseURL}/guides/transitioning-to-electric-fleets/`,
 			]);
 			await expect(cards.locator(':scope > p')).toHaveText(['Power & capacity', 'Project planning', 'Fleet planning']);
 			const images = cards.getByRole('img');

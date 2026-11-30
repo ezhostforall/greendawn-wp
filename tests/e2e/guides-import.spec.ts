@@ -9,7 +9,7 @@ test('a reviewed migration redirect preserves advertising and UTM query paramete
 	});
 	expect(response.status()).toBe(301);
 	const location = new URL(response.headers().location!);
-	expect(location.pathname).toBe('/guides/template-guide-1/');
+	expect(location.pathname).toBe('/guidance/template-guide-1/');
 	expect(location.searchParams.get('gclid')).toBe('Import-Redirect');
 	expect(location.searchParams.get('utm_source')).toBe('ads');
 	await page.goto('/legacy-import-guide/?utm_source=ads&gclid=Import-Redirect');
@@ -24,7 +24,7 @@ test('the administrator can preflight and stage real WXR drafts while the existi
 	await page.locator('#wp-submit').click(); await page.waitForURL('**/wp-admin/**');
 	// SCF is intentionally off for the public-browser baseline; enable it in this editor context only.
 	await page.context().addCookies([{ name: 'gd_test_scf', value: '1', url: baseURL! }]);
-	await page.goto('/guides/');
+	await page.goto('/guidance/');
 	const previousCards = await page.locator('.gd-guides-results .gd-guide-card').evaluateAll(links => links.map(link => link.getAttribute('href')));
 	expect(previousCards.length).toBeGreaterThan(0);
 	await page.goto('/wp-admin/tools.php?page=greendawn-guides-import');
@@ -50,7 +50,7 @@ test('the administrator can preflight and stage real WXR drafts while the existi
 	await page.goto(batchUrl);
 	await expect(page.getByText('imported', { exact: true }).first()).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Finalise reviewed batch', exact: true })).toBeVisible();
-	await page.goto('/guides/');
+	await page.goto('/guidance/');
 	await expect(page.locator('main h1')).toHaveText('EV charging guides for businesses');
 	await expect(page.locator('.gd-guides-results .gd-guide-card')).toHaveCount(previousCards.length);
 	expect(await page.locator('.gd-guides-results .gd-guide-card').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(previousCards);

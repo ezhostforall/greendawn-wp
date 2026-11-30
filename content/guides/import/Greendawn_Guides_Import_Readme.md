@@ -20,7 +20,7 @@ Installing or activating the candidate does not import or publish content. These
 3. Where a matching existing Page or Guide should receive the approved content, enter its native WordPress ID. A matching legacy Post requires an explicit ID and migration acknowledgement. Enter `create` only when deliberately retaining a similarly named article and creating a separate Guide. An occupied target route must still be resolved.
 4. Re-run **Preflight these record mappings** until the report is `prepared`. Do not rename URLs to bypass a collision. The adapter blocks unintended `-2` routes.
 
-The `/guides/` hub must be mapped if it already exists. Existing `/areas/` is reused without changes; otherwise a draft routing parent is added. This parent is separate from the eighteen content records. An explicitly mapped regional Page keeps its current URL and ID, including a root-level URL; proposed `/areas/.../` routes apply to newly created regional Pages.
+The `/guidance/` hub must be mapped if it already exists. Existing `/areas/` is reused without changes; otherwise a draft routing parent is added. This parent is separate from the eighteen content records. An explicitly mapped regional Page keeps its current URL and ID, including a root-level URL; proposed `/areas/.../` routes apply to newly created regional Pages.
 
 ## 2. Stage through the standard WordPress importer
 

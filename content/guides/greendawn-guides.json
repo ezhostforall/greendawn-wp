@@ -2,7 +2,7 @@
   "dataset": "greendawn-guides",
   "format": 1,
   "schema": "1",
-  "revision": "2026-11-30",
+  "revision": "2026-11-30-guidance",
   "author": "Greendawn Power Limited",
   "source_document": "Greendawn_Website_Guides_Review_Clarifications_Resolved_2026-11-27.docx",
   "source_sha256": "143bae94a9c57ef1b2733ffc44118dab14ddcaaf100b3df87538187513b9bf9e",
@@ -70,8 +70,8 @@
     {
       "key": "hub:guides",
       "kind": "hub",
-      "title": "Guides",
-      "path": "/guides/",
+      "title": "Guidance",
+      "path": "/guidance/",
       "parent": "",
       "topics": [],
       "fields": {
@@ -104,7 +104,7 @@
       "key": "guide:G01",
       "kind": "guide",
       "title": "The business case for workplace EV charging",
-      "path": "/guides/workplace-ev-charging-business-case/",
+      "path": "/guidance/workplace-ev-charging-business-case/",
       "parent": "",
       "topics": [
         "topic:business-planning"
@@ -182,7 +182,7 @@
       "key": "guide:G02",
       "kind": "guide",
       "title": "Choosing chargers and planning how many you need",
-      "path": "/guides/ac-vs-dc-ev-charging/",
+      "path": "/guidance/ac-vs-dc-ev-charging/",
       "parent": "",
       "topics": [
         "topic:chargers-site-power"
@@ -291,7 +291,7 @@
       "key": "guide:G03",
       "kind": "guide",
       "title": "Site power, load management and DNO connections",
-      "path": "/guides/can-my-building-handle-ev-charging/",
+      "path": "/guidance/can-my-building-handle-ev-charging/",
       "parent": "",
       "topics": [
         "topic:chargers-site-power"
@@ -430,7 +430,7 @@
       "key": "guide:G04",
       "kind": "guide",
       "title": "Surveys, installation planning and comparing quotes",
-      "path": "/guides/greendawn-ev-charging-survey-pre-installation-guide/",
+      "path": "/guidance/greendawn-ev-charging-survey-pre-installation-guide/",
       "parent": "",
       "topics": [
         "topic:surveys-installation"
@@ -557,7 +557,7 @@
       "key": "guide:G05",
       "kind": "guide",
       "title": "Planning permission, landlords and moving premises",
-      "path": "/guides/workplace-ev-charging-permissions-and-leases/",
+      "path": "/guidance/workplace-ev-charging-permissions-and-leases/",
       "parent": "",
       "topics": [
         "topic:permissions-safety"
@@ -631,7 +631,7 @@
       "key": "guide:G06",
       "kind": "guide",
       "title": "Safe, accessible and practical charging layouts",
-      "path": "/guides/workplace-ev-charging-safety-and-accessibility/",
+      "path": "/guidance/workplace-ev-charging-safety-and-accessibility/",
       "parent": "",
       "topics": [
         "topic:permissions-safety"
@@ -714,7 +714,7 @@
       "key": "guide:G07",
       "kind": "guide",
       "title": "Workplace charging costs and available funding",
-      "path": "/guides/workplace-ev-charging-costs-and-funding/",
+      "path": "/guidance/workplace-ev-charging-costs-and-funding/",
       "parent": "",
       "topics": [
         "topic:costs-funding-finance"
@@ -780,7 +780,7 @@
       "key": "guide:G08",
       "kind": "guide",
       "title": "Owning, financing or using an operator-funded model",
-      "path": "/guides/ev-charger-ownership-finance-and-service-models/",
+      "path": "/guidance/ev-charger-ownership-finance-and-service-models/",
       "parent": "",
       "topics": [
         "topic:costs-funding-finance"
@@ -843,14 +843,7 @@
           }
         ],
         "faqs": [],
-        "sources": [
-          {
-            "title": "Published finance and payment options",
-            "publisher": "Greendawn Power Limited",
-            "url": "site:/funding-and-finance/",
-            "checked_on": "20261127"
-          }
-        ],
+        "sources": [],
         "related": [
           "guide:G01",
           "guide:G07",
@@ -865,7 +858,7 @@
       "key": "guide:G09",
       "kind": "guide",
       "title": "Workplace charging tax, VAT and capital allowances",
-      "path": "/guides/workplace-ev-charging-tax-and-vat/",
+      "path": "/guidance/workplace-ev-charging-tax-and-vat/",
       "parent": "",
       "topics": [
         "topic:costs-funding-finance"
@@ -953,7 +946,7 @@
       "key": "guide:G10",
       "kind": "guide",
       "title": "Warranty, maintenance and ongoing charging costs",
-      "path": "/guides/workplace-ev-charging-warranty-and-aftercare/",
+      "path": "/guidance/workplace-ev-charging-warranty-and-aftercare/",
       "parent": "",
       "topics": [
         "topic:operation-aftercare"
@@ -1020,7 +1013,7 @@
       "key": "guide:G11",
       "kind": "guide",
       "title": "Smart chargers, software, metering and connectivity",
-      "path": "/guides/workplace-ev-charging-software-and-metering/",
+      "path": "/guidance/workplace-ev-charging-software-and-metering/",
       "parent": "",
       "topics": [
         "topic:operation-aftercare"
@@ -1126,7 +1119,7 @@
       "key": "guide:G12",
       "kind": "guide",
       "title": "Energy tariffs, solar, batteries and grid flexibility",
-      "path": "/guides/ev-charging-energy-tariffs-solar-and-storage/",
+      "path": "/guidance/ev-charging-energy-tariffs-solar-and-storage/",
       "parent": "",
       "topics": [
         "topic:energy-solar-storage"
@@ -2099,6 +2092,7 @@
     "Survey prices and the twelve unresolved commercial/evidence claims are excluded.",
     "G07 links Q32 and Q33 to the existing campaign as the maintained owner of grant detail.",
     "The HMRC VAT reference is described by its 1 November 2026 effective date; the source brief was published on 28 October.",
-    "Introductory template, service-summary and CTA labels are concise adaptations of the approved copy; no new service claim is introduced."
+    "Introductory template, service-summary and CTA labels are concise adaptations of the approved copy; no new service claim is introduced.",
+    "Removed the G08 Funding and Finance source reference; the Guide copy is unchanged. Structured Guide routes and the hub now use /guidance/; stable import identities are unchanged."
   ]
 }

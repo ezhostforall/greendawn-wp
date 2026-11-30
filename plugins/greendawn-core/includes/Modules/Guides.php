@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 final class Guides implements Module_Interface {
 
 	public const TYPE      = 'gdguide';
+	public const BASE      = 'guidance';
+	public const REWRITES  = '2';
 	public const TAXONOMY  = 'gdguide_topic';
 	public const TEMPLATES = array(
 		'hub'    => 'templates/greendawn-guides.php',
@@ -63,7 +65,7 @@ final class Guides implements Module_Interface {
 		add_filter( 'wp_get_revision_ui_diff', array( $this, 'revision_diff' ), 10, 3 );
 	}
 
-	/** Public singles under /guides/, while the Page retains the hub URL. */
+	/** Public singles under /guidance/, leaving /guides/ to native blog content. */
 	public function register_content(): void {
 		register_post_type(
 			self::TYPE,
@@ -78,7 +80,7 @@ final class Guides implements Module_Interface {
 				'show_in_rest'     => false,
 				'has_archive'      => false,
 				'rewrite'          => array(
-					'slug'       => 'guides',
+					'slug'       => self::BASE,
 					'with_front' => false,
 					'feeds'      => false,
 				),
@@ -118,9 +120,9 @@ final class Guides implements Module_Interface {
 
 	/** Flush after registration once, never on each public request. */
 	public function refresh_rewrites(): void {
-		if ( Guide_Fields::VERSION !== get_option( 'greendawn_core_guides_rewrite_version' ) ) {
+		if ( self::REWRITES !== get_option( 'greendawn_core_guides_rewrite_version' ) ) {
 			flush_rewrite_rules( false );
-			update_option( 'greendawn_core_guides_rewrite_version', Guide_Fields::VERSION, false );
+			update_option( 'greendawn_core_guides_rewrite_version', self::REWRITES, false );
 		}
 	}
 
@@ -133,7 +135,7 @@ final class Guides implements Module_Interface {
 		if ( ! isset( $query[ self::TYPE ] ) || ! is_string( $query[ self::TYPE ] ) ) {
 			return $query;
 		}
-		$path = 'guides/' . sanitize_title( $query[ self::TYPE ] );
+		$path = self::BASE . '/' . sanitize_title( $query[ self::TYPE ] );
 		$page = get_page_by_path( $path, OBJECT, 'page' );
 		if ( $page && in_array( $page->post_status, array( 'publish', 'private' ), true ) ) {
 			unset( $query[ self::TYPE ], $query['name'], $query['post_type'] );
@@ -305,7 +307,7 @@ final class Guides implements Module_Interface {
 		if ( ! in_array( $data['post_status'], array( 'publish', 'future', 'private' ), true ) ) {
 			return $data;
 		}
-		if ( 'page' === $data['post_type'] && ! empty( $data['post_parent'] ) && 'guides' === get_page_uri( $data['post_parent'] ) ) {
+		if ( 'page' === $data['post_type'] && ! empty( $data['post_parent'] ) && self::BASE === get_page_uri( $data['post_parent'] ) ) {
 			$guide = get_page_by_path( $data['post_name'], OBJECT, self::TYPE );
 			if ( $guide && in_array( $guide->post_status, array( 'publish', 'private', 'future' ), true ) ) {
 				$data['post_status'] = 'draft';
@@ -324,7 +326,7 @@ final class Guides implements Module_Interface {
 		if ( '' === trim( wp_unslash( $data['post_title'] ) ) ) {
 			$errors[] = __( 'A Guide needs a title before publishing.', 'greendawn' );
 		}
-		$collision = get_page_by_path( 'guides/' . $data['post_name'], OBJECT, 'page' );
+		$collision = get_page_by_path( self::BASE . '/' . $data['post_name'], OBJECT, 'page' );
 		if ( $collision && in_array( $collision->post_status, array( 'publish', 'private', 'future' ), true ) ) {
 			$errors[] = __( 'An existing Page owns this Guide URL. Resolve the route before publishing.', 'greendawn' );
 		}

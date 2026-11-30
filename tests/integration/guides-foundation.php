@@ -68,7 +68,7 @@ try {
 		$greendawn_type = get_post_type_object( Guides::TYPE );
 		greendawn_guides_check( $greendawn_type && ! $greendawn_type->has_archive && ! $greendawn_type->show_in_rest && post_type_supports( Guides::TYPE, 'revisions' ) && ! post_type_supports( Guides::TYPE, 'editor' ), 'Guide registration or editor ownership is wrong.' );
 		greendawn_guides_check( ! get_taxonomy( Guides::TAXONOMY )->publicly_queryable, 'Topics must not expose empty archives.' );
-		$greendawn_records['hub'] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Guides fixture', 'post_name' => 'guides' ) );
+		$greendawn_records['hub'] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Guides fixture', 'post_name' => 'guidance' ) );
 		$greendawn_records['region'] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Region fixture' ) );
 		update_post_meta( $greendawn_records['hub'], '_wp_page_template', Guides::TEMPLATES['hub'] );
 		update_post_meta( $greendawn_records['region'], '_wp_page_template', Guides::TEMPLATES['region'] );
@@ -103,7 +103,7 @@ try {
 		greendawn_guides_check( array() === Guide_Content::public_data( $greendawn_id ), 'A draft Guide was exposed.' );
 		$greendawn_records['legacy'] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent' => $greendawn_records['hub'], 'post_name' => 'legacy-guide', 'post_title' => 'Existing guide Page' ) );
 		$greendawn_query = apply_filters( 'request', array( Guides::TYPE => 'legacy-guide' ) );
-		greendawn_guides_check( 'guides/legacy-guide' === ( $greendawn_query['pagename'] ?? '' ) && ! isset( $greendawn_query[ Guides::TYPE ] ), 'New CPT rules shadow an existing Page route.' );
+		greendawn_guides_check( 'guidance/legacy-guide' === ( $greendawn_query['pagename'] ?? '' ) && ! isset( $greendawn_query[ Guides::TYPE ] ), 'New CPT rules shadow an existing Page route.' );
 		wp_update_post( array( 'ID' => $greendawn_id, 'post_status' => 'publish' ) );
 		greendawn_guides_check( 'publish' === get_post_status( $greendawn_id ) && Guide_Content::AUTHOR === Guide_Content::public_data( $greendawn_id )['author'], 'Valid publication or corporate author failed.' );
 		$greendawn_records['collision'] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent' => $greendawn_records['hub'], 'post_name' => 'capacity-fixture', 'post_title' => 'Conflicting Page' ) );
@@ -112,7 +112,7 @@ try {
 		update_option( 'permalink_structure', '/news/%postname%/' );
 		$GLOBALS['wp_rewrite']->init();
 		flush_rewrite_rules( false );
-		greendawn_guides_check( home_url( '/guides/capacity-fixture/' ) === get_permalink( $greendawn_id ) && $greendawn_records['hub'] === url_to_postid( home_url( '/guides/' ) ), 'Guide singles or hub routing changed under a blog prefix: ' . get_permalink( $greendawn_id ) . ', hub ' . $greendawn_records['hub'] . '/' . url_to_postid( home_url( '/guides/' ) ) );
+		greendawn_guides_check( home_url( '/guidance/capacity-fixture/' ) === get_permalink( $greendawn_id ) && $greendawn_records['hub'] === url_to_postid( home_url( '/guidance/' ) ), 'Guide singles or hub routing changed under a blog prefix: ' . get_permalink( $greendawn_id ) . ', hub ' . $greendawn_records['hub'] . '/' . url_to_postid( home_url( '/guidance/' ) ) );
 		update_option( 'permalink_structure', $greendawn_permalink );
 		$GLOBALS['wp_rewrite']->init();
 		$greendawn_form_sections = greendawn_guides_form_value( $greendawn_values['sections'], Guide_Fields::find( 'field_greendawn_guide_sections' ) );

@@ -11,7 +11,7 @@ test('blog cards, pagination and article headers work at narrow and wide widths'
 	await page.goto('/blog/');
 	const hero = page.locator('.editorial-hero');
 	const indexHero = page.locator('.blog-index .gd-page-hero');
-	await expect(indexHero.getByRole('heading', { level: 1 })).toHaveText('Our Content');
+	await expect(indexHero.getByRole('heading', { level: 1 })).toHaveText('Blog');
 	await expect(indexHero.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
 	const card = page.locator('.post-card').filter({ hasText: 'Editorial sample' });
 	await expect(card.locator('img')).toHaveAttribute('srcset', /300w/);

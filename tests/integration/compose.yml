@@ -46,7 +46,8 @@ services:
       - ../../theme:/var/www/html/wp-content/themes/greendawn:ro
       - ../../plugins/greendawn-core:/var/www/html/wp-content/plugins/greendawn-core:ro
       - ../../plugins/ezhost-updater:/var/www/html/wp-content/plugins/ezhost-updater:ro
-      - ../../mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ../../mu-plugins/greendawn-core-env.php:/var/www/html/wp-content/mu-plugins/greendawn-core-env.php:ro
+      - ../fixtures/guides-integration.php:/var/www/html/wp-content/mu-plugins/guides-integration.php:ro
 
 volumes:
   db_data:

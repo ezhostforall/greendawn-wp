@@ -544,5 +544,3 @@ wp plugin activate secure-custom-fields
 docker cp tests/integration/guides-integration.php "$container_id:/tmp/guides-integration.php"
 wp eval-file /tmp/guides-integration.php
 wp plugin deactivate secure-custom-fields seo-by-rank-math
-"${compose[@]}" exec -T wordpress mkdir -p /var/www/html/wp-content/mu-plugins
-docker cp tests/fixtures/guides-integration.php "$container_id:/var/www/html/wp-content/mu-plugins/guides-integration.php"

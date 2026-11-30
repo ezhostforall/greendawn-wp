@@ -126,7 +126,7 @@ function greendawn_aftercare_field( string $name, $fallback = '' ) {
  */
 function greendawn_page_prose( string $content, bool $link_urls = false ): string {
 	if ( $link_urls ) {
-		$content = make_clickable( esc_html( $content ) ); }
+		$content = make_clickable( $content ); }
 	return wp_kses(
 		wpautop( $content ),
 		array(

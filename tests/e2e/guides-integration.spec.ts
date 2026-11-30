@@ -36,6 +36,9 @@ test('real Rank Math supplies one corporate graph for each reading template', as
 	for (const [path, type] of [[paths[0], 'CollectionPage'], [paths[1], 'Article'], [paths[2], 'Service']] as const) {
 		await page.goto(path);
 		const entities = await graph(page);
+		await expect(page.locator('meta[name="twitter:creator"]')).toHaveAttribute('content', '@greendawn-test');
+		await expect(page.locator('head')).not.toContainText('personal-editor-test');
+		expect(await page.locator('head').innerHTML()).not.toContain('personal-editor-test');
 		expect(entities.filter(entity => hasType(entity, type))).toHaveLength(1);
 		expect(entities.filter(entity => hasType(entity, 'WebSite'))).toHaveLength(1);
 		expect(entities.filter(entity => hasType(entity, 'Organization'))).toHaveLength(1);

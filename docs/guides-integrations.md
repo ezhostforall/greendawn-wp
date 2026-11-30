@@ -12,7 +12,7 @@ This change connects the PR1 content model and PR3 templates to existing SEO, na
 | Guides hub Page | CollectionPage | Page-owned URL; no competing CPT archive or topic archive. |
 | Regional Page | Service | Existing organisation as provider; named administrative area as service coverage. No invented branch, office, address, pricing or local project claims. |
 
-The adapter reuses Rank Math's organisation ID, logo and existing organisation details. Within these managed records it replaces incompatible primary Article/BlogPosting/Service/Product/Event entries and removes personal editor/profile entities. It does not change schema on existing Posts, service pages, campaigns or products. Explicit per-record `rank_math_rich_snippet=off` is honoured.
+The adapter reuses Rank Math's organisation ID, logo and existing organisation details. Within these managed records it replaces incompatible primary Article/BlogPosting/Service/Product/Event entries and removes personal editor/profile entities. Social author tags also use configured company profiles, omitting personal publishing-editor accounts. It does not change schema on existing Posts, service pages, campaigns or products. Explicit per-record `rank_math_rich_snippet=off` is honoured.
 
 Native titles, descriptions, canonicals, social images and robots settings remain under Rank Math's control. The structured intro supplies a missing description. The SCF hero supplies a social image only when no explicit social image or featured image is set, with the attachment dimensions and alt text. The schema uses the structured hero photograph. A saved review date becomes `lastReviewed`; an empty date remains empty.
 

@@ -88,5 +88,7 @@ update_post_meta( $fixture['guides'][2], 'rank_math_facebook_image_id', $fixture
 update_option( 'rank_math_registration_skip', true );
 update_option( 'rank_math_modules', array( 'acf', 'rich-snippet', 'sitemap' ) );
 $general = get_option( 'rank-math-options-general', array() ); $general['breadcrumbs'] = 'on'; update_option( 'rank-math-options-general', $general );
-$titles = get_option( 'rank-math-options-titles', array() ); $titles['knowledgegraph_type'] = 'company'; $titles['knowledgegraph_name'] = Guide_Content::AUTHOR; update_option( 'rank-math-options-titles', $titles );
+$titles = get_option( 'rank-math-options-titles', array() ); $titles['knowledgegraph_type'] = 'company'; $titles['knowledgegraph_name'] = Guide_Content::AUTHOR; $titles['twitter_author_names'] = 'greendawn-test'; $titles['facebook_author_urls'] = 'https://www.facebook.com/greendawn-test/'; update_option( 'rank-math-options-titles', $titles );
+update_user_meta( get_current_user_id(), 'twitter', 'personal-editor-test' );
+update_user_meta( get_current_user_id(), 'facebook', 'https://www.facebook.com/personal-editor-test/' );
 WP_CLI::success( 'Guide SEO, public selectors and metadata boundaries verified.' );

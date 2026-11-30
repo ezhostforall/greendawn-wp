@@ -23,6 +23,8 @@ final class Guide_Integration implements Module_Interface {
 		add_filter( 'rank_math/sitemap/entry', array( $this, 'sitemap_entry' ), 10, 3 );
 		add_filter( 'rank_math/opengraph/facebook/image_array', array( $this, 'social_image' ), 99 );
 		add_filter( 'rank_math/opengraph/twitter/image_array', array( $this, 'social_image' ), 99 );
+		add_filter( 'rank_math/opengraph/facebook/article_author', array( $this, 'social_author' ), 99 );
+		add_filter( 'rank_math/opengraph/twitter/twitter_creator', array( $this, 'social_author' ), 99 );
 		add_filter( 'rank_math/acf/config', array( $this, 'analysis_config' ) );
 	}
 
@@ -144,6 +146,26 @@ final class Guide_Integration implements Module_Interface {
 			'height' => $image[2],
 			'alt'    => get_post_meta( $data['image'], '_wp_attachment_image_alt', true ),
 		) : $attachment;
+	}
+
+	/**
+	 * Use configured company profiles rather than the publishing editor's accounts.
+	 *
+	 * @param mixed $profile Native author profile.
+	 * @return mixed
+	 */
+	public function social_author( $profile ) {
+		if ( ! $this->context() ) {
+			return $profile;
+		}
+		if ( ! class_exists( '\\RankMath\\Helper' ) ) {
+			return '';
+		}
+		if ( 'rank_math/opengraph/twitter/twitter_creator' === current_filter() ) {
+			$handle = \RankMath\Helper::get_settings( 'titles.twitter_author_names', '' );
+			return is_string( $handle ) && '' !== trim( $handle ) ? '@' . ltrim( trim( $handle ), '@' ) : '';
+		}
+		return \RankMath\Helper::get_settings( 'titles.facebook_author_urls', '' );
 	}
 
 	/**

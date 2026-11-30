@@ -118,9 +118,9 @@ final class Greendawn_Public_Charging implements Module_Interface {
 				'name'          => 'greendawn_public_' . $name,
 				'label'         => $settings[0],
 				'type'          => 'relationship',
-				'post_type'     => array( $settings[1] ),
+				'post_type'     => 'post' === $settings[1] ? array( 'post', Guides::TYPE ) : array( $settings[1] ),
 				'post_status'   => array( 'publish' ),
-				'filters'       => array( 'search' ),
+				'filters'       => 'post' === $settings[1] ? array( 'search', 'post_type' ) : array( 'search' ),
 				'elements'      => array( 'featured_image' ),
 				'return_format' => 'id',
 				'instructions'  => __( 'Only published records appear publicly. Clearing a saved selection removes the section’s records.', 'greendawn' ),
@@ -167,7 +167,7 @@ final class Greendawn_Public_Charging implements Module_Interface {
 		if ( ! metadata_exists( 'post', $post_id, $field['name'] ) ) {
 			if ( 'relationship' === $field['type'] ) {
 				$query = array(
-					'post_type'      => $field['post_type'][0],
+					'post_type'      => $field['post_type'],
 					'post_status'    => 'publish',
 					'has_password'   => false,
 					'posts_per_page' => -1,

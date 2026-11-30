@@ -15,7 +15,7 @@ while ( have_posts() ) :
 		echo get_the_password_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Native password gate.
 		continue;
 	}
-	$greendawn_posts = greendawn_page_records( greendawn_aftercare_field( 'posts', array() ), 'post' );
+	$greendawn_posts = greendawn_page_records( greendawn_aftercare_field( 'posts', array() ), array( 'post', 'gdguide' ) );
 	?>
 	<article <?php post_class( 'greendawn-page greendawn-aftercare-page' ); ?>>
 		<?php

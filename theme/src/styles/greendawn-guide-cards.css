@@ -1,0 +1,17 @@
+/* Scoped Guide variants shared by reading and existing internal pages. */
+.gd-guide-card { display: flex; min-width: 0; flex-direction: column; border-block-end: 1px solid var(--gd-border-dark); padding-block: 1.75rem; }
+.gd-guide-card__body { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: start; gap: 0.9rem; }
+.gd-guide-card .gd-guide-card__topic { border: 1px solid var(--gd-border-dark); border-radius: var(--gd-radius-sm); padding: 0.3rem 0.6rem; color: var(--gd-slate-500); font: 400 0.75rem/1.4 var(--font-mono); }
+.gd-guide-card h3 { max-width: 24ch; margin: 0; font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.9rem); line-height: 1.15; }
+.gd-guide-card .gd-guide-card__summary { margin: 0; color: var(--gd-slate-500); font: 400 1rem/1.65 var(--font-body); letter-spacing: normal; text-transform: none; }
+.gd-guide-card__summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gd-guide-card--featured .gd-guide-card__summary { -webkit-line-clamp: 3; }
+.gd-guide-card__footer { display: flex; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-block-start: auto; padding-block-start: 0.5rem; color: var(--gd-slate-500); font: 400 0.75rem/1.5 var(--font-mono); }
+.gd-guide-card:focus-visible { outline: 3px solid var(--gd-navy-900); outline-offset: 4px; }
+.gd-guide-card--featured { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); overflow: hidden; border: 1px solid var(--gd-border-dark); border-radius: var(--gd-radius-md); padding: 0; background: var(--gd-white); }
+.gd-guide-card--featured:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
+.gd-guide-card--featured figure { position: relative; min-height: 17rem; height: 100%; margin: 0; border-radius: 0; aspect-ratio: auto; }
+.gd-guide-card--featured img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gd-guide-card--featured .gd-guide-card__body { padding: clamp(1.25rem, 3vw, 2rem); }
+.gd-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.gd-related-grid .gd-guide-card { border: 1px solid var(--gd-border-dark); border-radius: var(--gd-radius-md); padding: 1.5rem; background: var(--gd-white); }

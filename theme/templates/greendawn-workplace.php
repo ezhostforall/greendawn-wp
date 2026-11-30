@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 while ( have_posts() ) :
 	the_post();
-	$greendawn_posts    = greendawn_page_records( greendawn_workplace_field( 'posts', array() ), 'post' );
+	$greendawn_posts    = greendawn_page_records( greendawn_workplace_field( 'posts', array() ), array( 'post', 'gdguide' ) );
 	$greendawn_benefits = array();
 	foreach ( array( 'cost', 'reliability', 'energy', 'sustainability' ) as $greendawn_key ) {
 		$greendawn_benefits[] = array(

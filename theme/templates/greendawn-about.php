@@ -12,7 +12,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$greendawn_teams = greendawn_page_records( greendawn_about_field( 'team_members', array() ), 'team_member' );
-	$greendawn_posts = greendawn_page_records( greendawn_about_field( 'posts', array() ), 'post' );
+	$greendawn_posts = greendawn_page_records( greendawn_about_field( 'posts', array() ), array( 'post', 'gdguide' ) );
 	$greendawn_story = (string) greendawn_about_field( 'story' );
 	$greendawn_image = wp_get_attachment_image(
 		absint( greendawn_about_field( 'story_image', 0 ) ),

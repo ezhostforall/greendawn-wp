@@ -16,7 +16,7 @@ while ( have_posts() ) :
 		<?php
 		continue;
 	}
-	$greendawn_posts    = greendawn_page_records( greendawn_fleet_field( 'posts', array() ), 'post' );
+	$greendawn_posts    = greendawn_page_records( greendawn_fleet_field( 'posts', array() ), array( 'post', 'gdguide' ) );
 	$greendawn_benefits = array();
 	foreach ( array( 'cost', 'efficiency', 'energy', 'sustainability' ) as $greendawn_key ) {
 		$greendawn_benefits[] = array(

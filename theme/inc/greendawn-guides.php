@@ -93,6 +93,7 @@ function greendawn_reading_cta( array $data ): void {
 			'label'       => $data['cta_label'] ?? '',
 			'action'      => 'enquiry',
 			'entry_point' => 'final-cta',
+			'intent'      => 'ev-charging',
 		)
 	);
 }

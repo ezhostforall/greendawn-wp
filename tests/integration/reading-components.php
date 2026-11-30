@@ -71,6 +71,8 @@ try {
 	}
 	$html = greendawn_reading_render( 'direct-answer', array( 'answer' => '<script>unsafe()</script><strong>Safe emphasis</strong>' ) );
 	greendawn_reading_check( ! str_contains( $html, '<script>' ) && str_contains( $html, '<strong>Safe emphasis</strong>' ), 'Prose allowlisting failed.' );
+	$html = greendawn_page_prose( '<strong>Keep emphasis</strong> https://www.gov.uk/example/?one=1&amp;two=2 <script>unsafe()</script>', true );
+	greendawn_reading_check( str_contains( $html, '<strong>Keep emphasis</strong>' ) && str_contains( html_entity_decode( $html, ENT_QUOTES ), '<a href="https://www.gov.uk/example/?one=1&two=2"' ) && ! str_contains( $html, '<script>' ), 'Optional URL linking changed supported prose or bypassed escaping.' );
 	greendawn_reading_check( '' === greendawn_component_icon( '" onload="unsafe' ) && array() === greendawn_editorial_date( '20990101' ), 'Unknown icon/date inputs were accepted.' );
 	$html = greendawn_reading_render( 'source-list', array( 'items' => array( array( 'title' => 'Bad link', 'url' => 'javascript:unsafe()' ) ) ) );
 	greendawn_reading_check( '' === trim( $html ), 'Unsafe evidence URLs were rendered.' );

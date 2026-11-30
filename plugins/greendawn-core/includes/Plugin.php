@@ -64,6 +64,7 @@ final class Plugin {
 		( new Modules\Campaigns() )->register();
 		( new Modules\Guides() )->register();
 		( new Modules\Guide_Integration() )->register();
+		Modules\Guide_Import::instance()->register();
 		( new Modules\Contact_Page() )->register();
 		( new Modules\About_Page() )->register();
 		( new Modules\Greendawn_About() )->register();

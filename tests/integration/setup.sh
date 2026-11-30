@@ -105,7 +105,7 @@ wp rewrite structure '/%postname%/' --hard
 docker cp tests/integration/content-foundation.php "$container_id:/tmp/content-foundation.php"
 docker cp tests/fixtures/charger-import.xml "$container_id:/tmp/charger-import.xml"
 wp eval-file /tmp/content-foundation.php native
-wp plugin install wordpress-importer --activate
+wp plugin install wordpress-importer --version=0.9.4 --activate
 wp import /tmp/charger-import.xml --authors=skip
 # An unrelated blog prefix must never leak into charger detail permalinks.
 wp rewrite structure '/news/%postname%/' --hard
@@ -544,3 +544,14 @@ wp plugin activate secure-custom-fields
 docker cp tests/integration/guides-integration.php "$container_id:/tmp/guides-integration.php"
 wp eval-file /tmp/guides-integration.php
 wp plugin deactivate secure-custom-fields seo-by-rank-math
+
+# Real pilot/full WXR imports, conflict preservation and rollback are exercised before browsers.
+wp plugin activate secure-custom-fields
+docker cp content/guides "$container_id:/tmp/greendawn-guides"
+docker cp tests/integration/guides-import.php "$container_id:/tmp/guides-import.php"
+wp eval-file /tmp/guides-import.php
+wp plugin deactivate secure-custom-fields
+
+# CLI seeding runs as root in this disposable container; browser uploads run as
+# Apache's www-data user. Give only the generated uploads tree its web ownership.
+"${compose[@]}" exec -T wordpress chown -R www-data:www-data /var/www/html/wp-content/uploads

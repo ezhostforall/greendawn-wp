@@ -230,9 +230,10 @@ final class Guide_Content {
 	 * @param mixed  $value Input value.
 	 * @param array  $field Field definition.
 	 * @param string $path Human-readable error location.
+	 * @param bool   $draft_references Permit editable draft references while saving a draft.
 	 * @return string[]
 	 */
-	public static function field_errors( $value, array $field, string $path = '' ): array {
+	public static function field_errors( $value, array $field, string $path = '', bool $draft_references = false ): array {
 		$path   = $path ? $path : $field['label'];
 		$errors = array();
 		if ( 'repeater' === $field['type'] ) {
@@ -250,7 +251,7 @@ final class Guide_Content {
 				}
 				foreach ( $field['sub_fields'] as $child ) {
 					$cell   = $row[ $child['key'] ] ?? $row[ $child['name'] ] ?? ( 'repeater' === $child['type'] ? array() : '' );
-					$errors = array_merge( $errors, self::field_errors( $cell, $child, $path . ' / ' . ( $index + 1 ) . ' / ' . $child['label'] ) );
+					$errors = array_merge( $errors, self::field_errors( $cell, $child, $path . ' / ' . ( $index + 1 ) . ' / ' . $child['label'], $draft_references ) );
 				}
 			}
 			return $errors;
@@ -268,7 +269,7 @@ final class Guide_Content {
 						'multiple' => 0,
 					)
 				);
-				$errors = array_merge( $errors, self::field_errors( $item, $single, $path ) );
+				$errors = array_merge( $errors, self::field_errors( $item, $single, $path, $draft_references ) );
 			}
 			return $errors;
 		}
@@ -297,7 +298,7 @@ final class Guide_Content {
 				$valid = ctype_digit( $value ) && (bool) term_exists( (int) $value, Guides::TAXONOMY );
 				break;
 			case 'post_object':
-				$valid = ctype_digit( $value ) && (bool) self::public_data( (int) $value );
+				$valid = ctype_digit( $value ) && ( (bool) self::public_data( (int) $value ) || ( $draft_references && Guides::TYPE === get_post_type( (int) $value ) && 'draft' === get_post_status( (int) $value ) && current_user_can( 'edit_post', (int) $value ) && '' === get_post_field( 'post_password', (int) $value ) ) || (bool) apply_filters( 'greendawn_core_guide_import_reference', false, (int) $value ) );
 				break;
 		}
 		return $valid ? array() : array( $path . ': ' . __( 'Use an available record, permitted choice, HTTP(S) URL or genuine past/present date.', 'greendawn' ) );
@@ -313,15 +314,25 @@ final class Guide_Content {
 	 * @return string[]
 	 */
 	public static function errors( int $id, array $data, bool $publish = false, array $topics = array() ): array {
-		$kind   = self::kind( $id );
+		return self::validate( self::kind( $id ), $data, $publish, $topics );
+	}
+
+	/** Validate a proposed record before an import changes its model.
+	 *
+	 * @param string $kind Managed record kind.
+	 * @param array  $data Proposed canonical values.
+	 * @param bool   $publish Require complete content.
+	 * @param array  $topics Assigned or proposed topics.
+	 */
+	public static function validate( string $kind, array $data, bool $publish = false, array $topics = array() ): array {
 		$errors = array();
-		if ( ! $kind ) {
+		if ( ! isset( Guide_Fields::PREFIXES[ $kind ] ) ) {
 			return array( __( 'This record does not use a Guides content model.', 'greendawn' ) );
 		}
 		foreach ( Guide_Fields::fields( $kind ) as $field ) {
 			$key = substr( $field['name'], strlen( Guide_Fields::PREFIXES[ $kind ] ) );
 			if ( array_key_exists( $key, $data ) ) {
-				$errors       = array_merge( $errors, self::field_errors( $data[ $key ], $field ) );
+				$errors       = array_merge( $errors, self::field_errors( $data[ $key ], $field, '', ! $publish ) );
 				$data[ $key ] = self::normalise( $data[ $key ], $field );
 			}
 		}

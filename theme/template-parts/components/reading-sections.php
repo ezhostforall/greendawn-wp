@@ -17,7 +17,7 @@ foreach ( $greendawn_sections as $greendawn_section ) :
 		<?php else : ?>
 			<h2 id="<?php echo esc_attr( $greendawn_id ); ?>-title"><?php echo esc_html( $greendawn_section['heading'] ); ?></h2>
 		<?php endif; ?>
-		<?php echo greendawn_page_prose( $greendawn_section['body'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted prose allowlist. ?>
+		<?php echo greendawn_page_prose( $greendawn_section['body'], true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted prose allowlist. ?>
 		<?php if ( $greendawn_section['list_items'] ) : ?>
 			<?php $greendawn_numbered = 'numbered' === $greendawn_section['list_style']; ?>
 			<?php echo $greendawn_numbered ? '<ol class="gd-reading-list">' : '<ul class="gd-reading-list' . ( 'checklist' === $greendawn_section['list_style'] ? ' gd-reading-list--checklist' : '' ) . '">'; ?>

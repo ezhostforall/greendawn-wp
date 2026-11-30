@@ -1,0 +1,581 @@
+{
+  "dataset": "greendawn-guides",
+  "format": 1,
+  "schema": "1",
+  "revision": "2026-11-30",
+  "author": "Greendawn Power Limited",
+  "source_document": "Greendawn_Website_Guides_Review_Clarifications_Resolved_2026-11-27.docx",
+  "source_sha256": "143bae94a9c57ef1b2733ffc44118dab14ddcaaf100b3df87538187513b9bf9e",
+  "counts": {
+    "hubs": 1,
+    "guides": 12,
+    "regions": 5,
+    "topics": 7,
+    "media": 1,
+    "routing_parents": 1
+  },
+  "pilot_keys": [
+    "container:areas",
+    "media:engineers",
+    "hub:guides",
+    "guide:G02",
+    "guide:G03",
+    "region:R01"
+  ],
+  "files": {
+    "Greendawn_Guides_Pilot.xml": {
+      "sha256": "16ce47801cd77ed5c45ebf49aea325721c39fee9bfaae944fd406db742fa312c",
+      "bytes": 36000
+    },
+    "Greendawn_Guides_Content.xml": {
+      "sha256": "c50ddce606ed7a45d5fef63247df41599a64aee405b5f55bcf70e89f98f4f5e0",
+      "bytes": 133737
+    }
+  },
+  "routes": [
+    {
+      "key": "container:areas",
+      "kind": "container",
+      "title": "Areas",
+      "path": "/areas/",
+      "parent": "",
+      "topics": [],
+      "related": [],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "hub:guides",
+      "kind": "hub",
+      "title": "Guides",
+      "path": "/guides/",
+      "parent": "",
+      "topics": [],
+      "related": [],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G01",
+      "kind": "guide",
+      "title": "The business case for workplace EV charging",
+      "path": "/guides/workplace-ev-charging-business-case/",
+      "parent": "",
+      "topics": [
+        "topic:business-planning"
+      ],
+      "related": [
+        "guide:G02",
+        "guide:G07",
+        "guide:G08"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G02",
+      "kind": "guide",
+      "title": "Choosing chargers and planning how many you need",
+      "path": "/guides/ac-vs-dc-ev-charging/",
+      "parent": "",
+      "topics": [
+        "topic:chargers-site-power"
+      ],
+      "related": [
+        "guide:G03",
+        "guide:G04",
+        "guide:G06"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G03",
+      "kind": "guide",
+      "title": "Site power, load management and DNO connections",
+      "path": "/guides/can-my-building-handle-ev-charging/",
+      "parent": "",
+      "topics": [
+        "topic:chargers-site-power"
+      ],
+      "related": [
+        "guide:G02",
+        "guide:G04",
+        "guide:G12"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G04",
+      "kind": "guide",
+      "title": "Surveys, installation planning and comparing quotes",
+      "path": "/guides/greendawn-ev-charging-survey-pre-installation-guide/",
+      "parent": "",
+      "topics": [
+        "topic:surveys-installation"
+      ],
+      "related": [
+        "guide:G03",
+        "guide:G05",
+        "guide:G06"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G05",
+      "kind": "guide",
+      "title": "Planning permission, landlords and moving premises",
+      "path": "/guides/workplace-ev-charging-permissions-and-leases/",
+      "parent": "",
+      "topics": [
+        "topic:permissions-safety"
+      ],
+      "related": [
+        "guide:G04",
+        "guide:G06",
+        "guide:G07"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G06",
+      "kind": "guide",
+      "title": "Safe, accessible and practical charging layouts",
+      "path": "/guides/workplace-ev-charging-safety-and-accessibility/",
+      "parent": "",
+      "topics": [
+        "topic:permissions-safety"
+      ],
+      "related": [
+        "guide:G02",
+        "guide:G04",
+        "guide:G11"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G07",
+      "kind": "guide",
+      "title": "Workplace charging costs and available funding",
+      "path": "/guides/workplace-ev-charging-costs-and-funding/",
+      "parent": "",
+      "topics": [
+        "topic:costs-funding-finance"
+      ],
+      "related": [
+        "guide:G01",
+        "guide:G08",
+        "guide:G09"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G08",
+      "kind": "guide",
+      "title": "Owning, financing or using an operator-funded model",
+      "path": "/guides/ev-charger-ownership-finance-and-service-models/",
+      "parent": "",
+      "topics": [
+        "topic:costs-funding-finance"
+      ],
+      "related": [
+        "guide:G01",
+        "guide:G07",
+        "guide:G09"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G09",
+      "kind": "guide",
+      "title": "Workplace charging tax, VAT and capital allowances",
+      "path": "/guides/workplace-ev-charging-tax-and-vat/",
+      "parent": "",
+      "topics": [
+        "topic:costs-funding-finance"
+      ],
+      "related": [
+        "guide:G07",
+        "guide:G08",
+        "guide:G10"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G10",
+      "kind": "guide",
+      "title": "Warranty, maintenance and ongoing charging costs",
+      "path": "/guides/workplace-ev-charging-warranty-and-aftercare/",
+      "parent": "",
+      "topics": [
+        "topic:operation-aftercare"
+      ],
+      "related": [
+        "guide:G04",
+        "guide:G11",
+        "guide:G06"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G11",
+      "kind": "guide",
+      "title": "Smart chargers, software, metering and connectivity",
+      "path": "/guides/workplace-ev-charging-software-and-metering/",
+      "parent": "",
+      "topics": [
+        "topic:operation-aftercare"
+      ],
+      "related": [
+        "guide:G02",
+        "guide:G10",
+        "guide:G12"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "guide:G12",
+      "kind": "guide",
+      "title": "Energy tariffs, solar, batteries and grid flexibility",
+      "path": "/guides/ev-charging-energy-tariffs-solar-and-storage/",
+      "parent": "",
+      "topics": [
+        "topic:energy-solar-storage"
+      ],
+      "related": [
+        "guide:G03",
+        "guide:G08",
+        "guide:G11"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "region:R01",
+      "kind": "region",
+      "title": "Workplace EV charging in the Midlands",
+      "path": "/areas/midlands/",
+      "parent": "container:areas",
+      "topics": [],
+      "related": [
+        "guide:G03",
+        "guide:G02",
+        "guide:G04"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "region:R02",
+      "kind": "region",
+      "title": "Workplace EV charging in Shropshire and the Welsh Borders",
+      "path": "/areas/shropshire-welsh-borders/",
+      "parent": "container:areas",
+      "topics": [],
+      "related": [
+        "guide:G03",
+        "guide:G02",
+        "guide:G04"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "region:R03",
+      "kind": "region",
+      "title": "Workplace EV charging in Lancashire and Greater Manchester",
+      "path": "/areas/lancashire-greater-manchester/",
+      "parent": "container:areas",
+      "topics": [],
+      "related": [
+        "guide:G03",
+        "guide:G02",
+        "guide:G04"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "region:R04",
+      "kind": "region",
+      "title": "Workplace EV charging in Southampton and the Solent",
+      "path": "/areas/southampton-solent/",
+      "parent": "container:areas",
+      "topics": [],
+      "related": [
+        "guide:G03",
+        "guide:G02",
+        "guide:G04"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    },
+    {
+      "key": "region:R05",
+      "kind": "region",
+      "title": "Workplace EV charging in Wales",
+      "path": "/areas/wales/",
+      "parent": "container:areas",
+      "topics": [],
+      "related": [
+        "guide:G03",
+        "guide:G02",
+        "guide:G04"
+      ],
+      "route_status": "proposed; target-site preflight required"
+    }
+  ],
+  "topics": [
+    {
+      "key": "topic:business-planning",
+      "slug": "business-planning",
+      "name": "Business case and planning"
+    },
+    {
+      "key": "topic:chargers-site-power",
+      "slug": "chargers-site-power",
+      "name": "Chargers and site power"
+    },
+    {
+      "key": "topic:surveys-installation",
+      "slug": "surveys-installation",
+      "name": "Surveys and installation"
+    },
+    {
+      "key": "topic:permissions-safety",
+      "slug": "permissions-safety",
+      "name": "Permissions and safety"
+    },
+    {
+      "key": "topic:costs-funding-finance",
+      "slug": "costs-funding-finance",
+      "name": "Costs, funding and finance"
+    },
+    {
+      "key": "topic:operation-aftercare",
+      "slug": "operation-aftercare",
+      "name": "Software, operation and aftercare"
+    },
+    {
+      "key": "topic:energy-solar-storage",
+      "slug": "energy-solar-storage",
+      "name": "Energy, solar and storage"
+    }
+  ],
+  "media": [
+    {
+      "key": "media:engineers",
+      "kind": "media",
+      "title": "Greendawn engineers at a commercial electrical installation",
+      "path": "",
+      "parent": "",
+      "topics": [],
+      "fields": {},
+      "asset": "engineers",
+      "sha256": "2c084b4cca5bbf4742fca7e9f911ed595f375668b4c7b4cfddb1c3ed8f2b4c35",
+      "relative": "2026/11/greendawn-engineers-electrical-distribution-1200.webp",
+      "source_url": "https://greendawn.co.uk/wp-content/uploads/2026/11/greendawn-engineers-electrical-distribution-1200.webp",
+      "alt": "Greendawn engineers working on commercial electrical distribution equipment"
+    }
+  ],
+  "question_coverage": {
+    "Q01": {
+      "record": "guide:G01",
+      "linked_from": "guide:G01"
+    },
+    "Q04": {
+      "record": "guide:G01",
+      "linked_from": "guide:G01"
+    },
+    "Q05": {
+      "record": "guide:G01",
+      "linked_from": "guide:G01"
+    },
+    "Q06": {
+      "record": "guide:G01",
+      "linked_from": "guide:G01"
+    },
+    "Q02": {
+      "record": "guide:G02",
+      "linked_from": "guide:G02"
+    },
+    "Q03": {
+      "record": "guide:G02",
+      "linked_from": "guide:G02"
+    },
+    "Q16": {
+      "record": "guide:G02",
+      "linked_from": "guide:G02"
+    },
+    "Q21": {
+      "record": "guide:G02",
+      "linked_from": "guide:G02"
+    },
+    "Q22": {
+      "record": "guide:G02",
+      "linked_from": "guide:G02"
+    },
+    "Q07": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q10": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q11": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q12": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q13": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q14": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q15": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q17": {
+      "record": "guide:G03",
+      "linked_from": "guide:G03"
+    },
+    "Q09": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q18": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q23": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q24": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q25": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q39": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q40": {
+      "record": "guide:G04",
+      "linked_from": "guide:G04"
+    },
+    "Q19": {
+      "record": "guide:G05",
+      "linked_from": "guide:G05"
+    },
+    "Q20": {
+      "record": "guide:G05",
+      "linked_from": "guide:G05"
+    },
+    "Q26": {
+      "record": "guide:G06",
+      "linked_from": "guide:G06"
+    },
+    "Q28": {
+      "record": "guide:G06",
+      "linked_from": "guide:G06"
+    },
+    "Q29": {
+      "record": "guide:G06",
+      "linked_from": "guide:G06"
+    },
+    "Q31": {
+      "record": "guide:G07",
+      "linked_from": "guide:G07"
+    },
+    "Q32": {
+      "record": "campaign:/workplace-charging-grant/",
+      "linked_from": "guide:G07"
+    },
+    "Q33": {
+      "record": "campaign:/workplace-charging-grant/",
+      "linked_from": "guide:G07"
+    },
+    "Q08": {
+      "record": "guide:G08",
+      "linked_from": "guide:G08"
+    },
+    "Q35": {
+      "record": "guide:G08",
+      "linked_from": "guide:G08"
+    },
+    "Q36": {
+      "record": "guide:G08",
+      "linked_from": "guide:G08"
+    },
+    "Q46": {
+      "record": "guide:G08",
+      "linked_from": "guide:G08"
+    },
+    "Q34": {
+      "record": "guide:G09",
+      "linked_from": "guide:G09"
+    },
+    "Q38": {
+      "record": "guide:G09",
+      "linked_from": "guide:G09"
+    },
+    "Q27": {
+      "record": "guide:G10",
+      "linked_from": "guide:G10"
+    },
+    "Q37": {
+      "record": "guide:G10",
+      "linked_from": "guide:G10"
+    },
+    "Q30": {
+      "record": "guide:G11",
+      "linked_from": "guide:G11"
+    },
+    "Q50": {
+      "record": "guide:G11",
+      "linked_from": "guide:G11"
+    },
+    "Q41": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q42": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q43": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q44": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q45": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q47": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q48": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    },
+    "Q49": {
+      "record": "guide:G12",
+      "linked_from": "guide:G12"
+    }
+  },
+  "editorial_adjustments": [
+    "Review notes, metadata labels and source-code markers are excluded from public copy.",
+    "Survey prices and the twelve unresolved commercial/evidence claims are excluded.",
+    "G07 links Q32 and Q33 to the existing campaign as the maintained owner of grant detail.",
+    "The HMRC VAT reference is described by its 1 November 2026 effective date; the source brief was published on 28 October.",
+    "Introductory template, service-summary and CTA labels are concise adaptations of the approved copy; no new service claim is introduced."
+  ]
+}

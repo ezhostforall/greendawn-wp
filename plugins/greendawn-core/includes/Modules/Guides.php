@@ -207,8 +207,12 @@ final class Guides implements Module_Interface {
 			return $valid;
 		}
 		// SCF represents a cleared repeater/relationship as false, not an empty array.
-		$value  = self::empty_list( $value, $definition );
-		$errors = Guide_Content::field_errors( $value, $definition );
+		$value = self::empty_list( $value, $definition );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- SCF invokes this inside its authenticated validation workflow.
+		$id    = absint( $_POST['_acf_post_id'] ?? $_POST['post_ID'] ?? 0 );
+		$draft = $id && current_user_can( 'edit_post', $id ) && ! isset( $_POST['publish'] ) && ! in_array( $_POST['post_status'] ?? get_post_status( $id ), array( 'publish', 'future', 'private' ), true );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$errors = Guide_Content::field_errors( $value, $definition, '', (bool) $draft );
 		return $errors ? implode( ' ', $errors ) : $valid;
 	}
 
@@ -361,7 +365,7 @@ final class Guides implements Module_Interface {
 	 *
 	 * @param string $key Metadata key.
 	 */
-	private static function owned_key( string $key ): bool {
+	public static function owned_key( string $key ): bool {
 		static $patterns;
 		if ( null === $patterns ) {
 			$patterns = array();

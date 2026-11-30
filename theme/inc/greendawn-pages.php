@@ -122,8 +122,11 @@ function greendawn_aftercare_field( string $name, $fallback = '' ) {
  * Restricts structured prose to semantic content, without layout/media/script markup.
  *
  * @param string $content Editor-owned prose.
+ * @param bool   $link_urls Link plain URLs in new structured reading copy.
  */
-function greendawn_page_prose( string $content ): string {
+function greendawn_page_prose( string $content, bool $link_urls = false ): string {
+	if ( $link_urls ) {
+		$content = make_clickable( $content ); }
 	return wp_kses(
 		wpautop( $content ),
 		array(

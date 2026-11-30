@@ -63,6 +63,7 @@ final class Plugin {
 		( new Modules\Tracking() )->register();
 		( new Modules\Campaigns() )->register();
 		( new Modules\Guides() )->register();
+		( new Modules\Editorial_Routes() )->register();
 		( new Modules\Guide_Integration() )->register();
 		Modules\Guide_Import::instance()->register();
 		( new Modules\Contact_Page() )->register();

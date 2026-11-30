@@ -85,7 +85,7 @@ final class Greendawn_Footer implements Module_Interface {
 				),
 				array(
 					'label' => __( 'Insights', 'greendawn-core' ),
-					'url'   => home_url( '/blog/' ),
+					'url'   => Editorial_Routes::posts_url(),
 				),
 			),
 			'footer_legal'     => array(

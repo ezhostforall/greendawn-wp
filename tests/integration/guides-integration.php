@@ -84,7 +84,7 @@ unset( $_GET['guide_topic'] );
 // Real-plugin browser fixtures use one genuine review date and explicit SEO overrides.
 Guide_Content::write( $fixture['guides'][2], array( 'reviewed_on' => '20261001' ) );
 update_post_meta( $fixture['guides'][2], 'rank_math_description', 'Manually written integration description.' );
-update_post_meta( $fixture['guides'][2], 'rank_math_canonical_url', home_url( '/guides/manual-canonical/' ) );
+update_post_meta( $fixture['guides'][2], 'rank_math_canonical_url', home_url( '/guidance/manual-canonical/' ) );
 update_post_meta( $fixture['guides'][2], 'rank_math_facebook_image', wp_get_attachment_url( $fixture['image'] ) );
 update_post_meta( $fixture['guides'][2], 'rank_math_facebook_image_id', $fixture['image'] );
 update_option( 'rank_math_registration_skip', true );

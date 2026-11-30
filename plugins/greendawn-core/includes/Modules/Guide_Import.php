@@ -147,7 +147,7 @@ final class Guide_Import implements Module_Interface {
 			return '';
 		}
 		if ( Guides::TYPE === $post->post_type ) {
-			return '/guides/' . $post->post_name . '/';
+			return '/' . Guides::BASE . '/' . $post->post_name . '/';
 		}
 		if ( 'page' === $post->post_type ) {
 			return '/' . trim( get_page_uri( $post ), '/' ) . '/';
@@ -193,7 +193,7 @@ final class Guide_Import implements Module_Interface {
 		if ( $page ) {
 			$ids[] = $page->ID;
 		}
-		if ( preg_match( '~^/guides/([^/]+)/$~D', $path, $parts ) ) {
+		if ( preg_match( '~^/' . preg_quote( Guides::BASE, '~' ) . '/([^/]+)/$~D', $path, $parts ) ) {
 			$guides = get_posts(
 				array(
 					'post_type'      => Guides::TYPE,

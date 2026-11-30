@@ -4,8 +4,8 @@ This increment connects PR1's content model and PR2's component library to three
 
 | Content | Template | Assignment |
 |---|---|---|
-| Guides hub | `theme/templates/greendawn-guides.php` | Assign **Greendawn Guides** to the intended Page. That Page owns its permalink, normally `/guides/`. |
-| Guide | `theme/single-gdguide.php` | Selected automatically for the Guides CPT. Existing `/guides/{slug}/` routing and collision guards remain in Core. |
+| Guides hub | `theme/templates/greendawn-guides.php` | Assign **Greendawn Guides** to the intended Page. That Page owns its permalink, normally `/guidance/`. |
+| Guide | `theme/single-gdguide.php` | Selected automatically for the Guides CPT. Existing `/guidance/{slug}/` routing and collision guards remain in Core. |
 | Regional service | `theme/templates/greendawn-region.php` | Assign **Greendawn Regional Service** to the intended Page; no regional routes are created automatically. |
 
 Both Page templates expose their existing SCF groups and hide the ordinary body editor through PR1's scoped editor controls. All substantive copy, media, evidence and relationships use the canonical fields in `guides-content-model.md`. Shared interface labels such as Search, Related guides and Places we serve are translatable theme strings. No review dates, project claims, local offices or survey prices are invented to fill a layout.

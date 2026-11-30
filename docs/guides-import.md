@@ -9,3 +9,5 @@ The theme only adds optional plain-text URL linking to reading sections and regi
 Verification includes deterministic compiler tests, real native WordPress Importer lifecycle tests in `tests/integration/guides-import.php`, and browser coverage of administrator preflight/staging and migration redirects. The PHP integration fixture is limited to the disposable local environment and cleans up its content records. Ordinary public requests do not parse the pack or run import work.
 
 WordPress Importer 0.9.7 and 0.9.4 are explicitly verified. The disposable setup runs the full native import lifecycle on both versions and leaves 0.9.7 active for browser upload tests. Preflight reports an unsupported installed version, rather than implying that the plugin is missing.
+
+For the current Guidance/Insights namespace correction and existing-site checks, see [Guidance and Insights migration](guidance-insights-migration.md).

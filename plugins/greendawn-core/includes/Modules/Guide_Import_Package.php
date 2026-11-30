@@ -153,8 +153,8 @@ final class Guide_Import_Package {
 				if ( ! preg_match( '~^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+$~D', $data['path'] ?? '' ) || isset( $paths[ $data['path'] ] ) ) {
 					return new \WP_Error( 'greendawn_import_route', __( 'Invalid or duplicate target path.', 'greendawn' ) );
 				}
-				if ( ( 'guide' === $kind && ! preg_match( '~^/guides/[^/]+/$~D', $data['path'] ) ) || ( 'hub' === $kind && '/guides/' !== $data['path'] ) || ( 'container' === $kind && '/areas/' !== $data['path'] ) || ( 'region' === $kind && ! preg_match( '~^/areas/[^/]+/$~D', $data['path'] ) ) ) {
-					return new \WP_Error( 'greendawn_import_route', __( 'The route is outside the scoped content areas.', 'greendawn' ) );
+				if ( ( 'guide' === $kind && ! preg_match( '~^/' . preg_quote( Guides::BASE, '~' ) . '/[^/]+/$~D', $data['path'] ) ) || ( 'hub' === $kind && '/' . Guides::BASE . '/' !== $data['path'] ) || ( 'container' === $kind && '/areas/' !== $data['path'] ) || ( 'region' === $kind && ! preg_match( '~^/areas/[^/]+/$~D', $data['path'] ) ) ) {
+					return new \WP_Error( 'greendawn_import_route', __( 'The route is outside the current content areas. Use the updated pack with the hub and Guides under /guidance/.', 'greendawn' ) );
 				}
 				$paths[ $data['path'] ] = true;
 			}

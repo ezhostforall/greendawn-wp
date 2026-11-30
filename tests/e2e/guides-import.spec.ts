@@ -41,6 +41,7 @@ test('the administrator can preflight and stage real WXR drafts while the existi
 	await page.getByRole('link', { name: 'Open WordPress Import', exact: true }).click();
 	await page.locator('input[type="file"]').setInputFiles(path.resolve('content/guides/import/Greendawn_Guides_Pilot.xml'));
 	await page.getByRole('button', { name: 'Upload file and import', exact: true }).click();
+	await expect(page.locator('select[name="user_map[0]"]')).toBeVisible();
 	const option = await page.locator('select[name="user_map[0]"] option').filter({ hasText: 'admin' }).first().getAttribute('value');
 	await page.locator('select[name="user_map[0]"]').selectOption(option!);
 	await page.getByRole('button', { name: 'Submit', exact: true }).click();

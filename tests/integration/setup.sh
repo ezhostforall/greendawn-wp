@@ -551,3 +551,7 @@ docker cp content/guides "$container_id:/tmp/greendawn-guides"
 docker cp tests/integration/guides-import.php "$container_id:/tmp/guides-import.php"
 wp eval-file /tmp/guides-import.php
 wp plugin deactivate secure-custom-fields
+
+# CLI seeding runs as root in this disposable container; browser uploads run as
+# Apache's www-data user. Give only the generated uploads tree its web ownership.
+"${compose[@]}" exec -T wordpress chown -R www-data:www-data /var/www/html/wp-content/uploads

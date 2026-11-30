@@ -24,7 +24,9 @@
     "init": "node scripts/init-project.mjs",
     "package": "node scripts/package.mjs",
     "test:wp:setup": "bash tests/integration/setup.sh",
-    "test:wp:down": "docker compose -f tests/integration/compose.yml down -v --remove-orphans"
+    "test:wp:down": "docker compose -f tests/integration/compose.yml down -v --remove-orphans",
+    "guides:generate": "node scripts/generate-guides.mjs",
+    "guides:check": "node scripts/generate-guides.mjs --check"
   },
   "dependencies": {
     "gsap": "^3.15.0",

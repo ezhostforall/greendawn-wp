@@ -95,8 +95,9 @@ while ( have_posts() ) :
 				'template-parts/components/faq',
 				null,
 				array(
-					'heading' => __( 'Useful answers before you start', 'greendawn' ),
-					'items'   => $greendawn_data['faqs'] ?? array(),
+					'heading'   => __( 'Useful answers before you start', 'greendawn' ),
+					'items'     => $greendawn_data['faqs'] ?? array(),
+					'link_urls' => true,
 				)
 			);
 			greendawn_reading_related( $greendawn_data['guides'] ?? array() );

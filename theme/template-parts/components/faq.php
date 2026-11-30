@@ -26,7 +26,7 @@ if ( ! $greendawn_items && ! $greendawn_form ) {
 					<?php foreach ( $greendawn_items as $greendawn_index => $greendawn_item ) : ?>
 						<details class="gd-faq-item" <?php echo 0 === $greendawn_index ? 'open' : ''; ?>>
 							<summary><?php echo esc_html( $greendawn_item['question'] ); ?></summary>
-							<div class="gd-faq-answer"><?php echo greendawn_page_prose( (string) ( $greendawn_item['answer'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted semantic content allowlist. ?></div>
+							<div class="gd-faq-answer"><?php echo greendawn_page_prose( (string) ( $greendawn_item['answer'] ?? '' ), ! empty( $args['link_urls'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted semantic content allowlist. ?></div>
 						</details>
 					<?php endforeach; ?>
 				</div>

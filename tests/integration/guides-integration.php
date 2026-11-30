@@ -20,6 +20,8 @@ foreach ( array( 'about', 'workplace', 'fleet', 'public', 'aftercare' ) as $modu
 }
 $native = get_page_by_path( 'integration-native-article', OBJECT, 'post' );
 $native_id = $native ? $native->ID : wp_insert_post( array( 'post_type' => 'post', 'post_name' => 'integration-native-article', 'post_title' => 'Integration native article', 'post_status' => 'publish' ) );
+// Keep this unrelated curation record behind the existing blog pagination fixtures.
+wp_update_post( array( 'ID' => $native_id, 'post_date' => '2000-01-01 00:00:00', 'post_date_gmt' => '2000-01-01 00:00:00' ) );
 $selected = array( $fixture['guides'][3], $native_id, $fixture['guides'][13], $fixture['guides'][14], $fixture['guides'][15], $fixture['guides'][1] );
 greendawn_integration_check( array( $fixture['guides'][3], $native_id, $fixture['guides'][1] ) === wp_list_pluck( greendawn_page_records( $selected, array( 'post', Guides::TYPE ) ), 'ID' ), 'Public mixed records must retain order without hidden records.' );
 greendawn_integration_check( array() === greendawn_page_records( array(), array( 'post', Guides::TYPE ) ), 'Saved blank selection must remain empty.' );

@@ -9,7 +9,7 @@ This pack supplies one Guides hub, twelve national Guides and five regional Page
 - `Greendawn_Guides_Import_Manifest.json`: stable keys, proposed routes, source provenance, question coverage and file checksums.
 - `Greendawn_Guides_Routes.csv`: proposed route review list. The target site's preflight report determines actual ownership and mappings.
 
-Install the matching PR5 candidate of **both Greendawn theme and Greendawn Core** before importing. PR1–PR4 alone do not include the adapter. The tested stack is WordPress 7.1, Secure Custom Fields 6.9.8 and WordPress Importer 0.9.4. The adapter checks Importer compatibility, SCF, PHP DOM, templates and pretty permalinks before proceeding. Take a database and uploads backup. Use protected, non-indexable staging first.
+Install the matching PR5 candidate of **both Greendawn theme and Greendawn Core** before importing. PR1–PR4 alone do not include the adapter. The tested stack is WordPress 7.1, Secure Custom Fields 6.9.8 and WordPress Importer 0.9.7 (with 0.9.4 also supported and tested). The adapter checks Importer compatibility, SCF, PHP DOM, templates and pretty permalinks before proceeding. Take a database and uploads backup. Use protected, non-indexable staging first.
 
 Installing or activating the candidate does not import or publish content. These files have not been run against staging, so existing staging IDs and route owners must be checked there.
 

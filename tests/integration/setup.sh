@@ -550,6 +550,10 @@ wp plugin activate secure-custom-fields
 docker cp content/guides "$container_id:/tmp/greendawn-guides"
 docker cp tests/integration/guides-import.php "$container_id:/tmp/guides-import.php"
 wp eval-file /tmp/guides-import.php
+# Keep the original verified importer covered, then run the same lifecycle and
+# all browser uploads against the currently supported production version.
+wp plugin install wordpress-importer --version=0.9.7 --activate --force
+wp eval-file /tmp/guides-import.php
 wp plugin deactivate secure-custom-fields
 
 # CLI seeding runs as root in this disposable container; browser uploads run as

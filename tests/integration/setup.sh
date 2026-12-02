@@ -539,7 +539,8 @@ wp plugin deactivate secure-custom-fields
 
 # Optional SEO is exercised with its real plugin, isolated from plugin-absent browser tests.
 wp plugin install seo-by-rank-math --version=1.0.283 --activate
-wp plugin activate secure-custom-fields
+# Keep Rank Math's onboarding redirect out of this WP-CLI activation. Both plugins load for the assertions below.
+wp plugin activate secure-custom-fields --skip-plugins=seo-by-rank-math
 # Initialise native plugin settings, then isolate activation to individual browser contexts.
 docker cp tests/integration/guides-integration.php "$container_id:/tmp/guides-integration.php"
 wp eval-file /tmp/guides-integration.php

@@ -28,7 +28,13 @@ function maybeOpen(): void {
 	if (!popup || !popupTimeline || typeof popup.showModal !== 'function' || seen || !ready
 		|| document.hidden || !campaignIsActive(popupTimeline)) return;
 
-	if (document.querySelector('.nav-disclosure[open], dialog[open], [data-lead-capture-open][aria-busy="true"], .cmplz-cookiebanner.cmplz-show:not(.cmplz-dismissed, .cmplz-hidden)')
+	if (document.querySelector(`
+		.nav-disclosure[open],
+		.primary-nav .submenu-toggle[aria-expanded="true"],
+		dialog[open],
+		[data-lead-capture-open][aria-busy="true"],
+		.cmplz-cookiebanner.cmplz-show:not(.cmplz-dismissed, .cmplz-hidden)
+	`)
 		|| document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) {
 		window.clearTimeout(retryTimer);
 		retryTimer = window.setTimeout(maybeOpen, 300);

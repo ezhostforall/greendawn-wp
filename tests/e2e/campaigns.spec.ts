@@ -55,6 +55,27 @@ test('the pop-up opens once on the scroll trigger or the six-second timer', asyn
 	await expect(dialog).toBeVisible();
 });
 
+test('the pop-up waits until the desktop submenu closes', async ({ page, baseURL }) => {
+	await phase(page, baseURL);
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/about/');
+	const nav = page.getByRole('navigation', { name: 'Primary', exact: true });
+	const submenu = nav.getByRole('button', { name: 'Resources', exact: true });
+	const contact = nav.getByRole('link', { name: 'Contact', exact: true });
+	const popup = page.getByRole('dialog', { name: 'Two dates to plan around.' });
+
+	await submenu.click();
+	await contact.focus();
+	await page.clock.fastForward(6100);
+	await expect(popup).toBeHidden();
+	await expect(submenu).toHaveAttribute('aria-expanded', 'true');
+	await expect(contact).toBeFocused();
+
+	await page.keyboard.press('Escape');
+	await expect(submenu).toHaveAttribute('aria-expanded', 'false');
+	await expect(popup).toBeVisible();
+});
+
 test('the pop-up waits for the menu and drawer, then hands off to a grant enquiry', async ({ page, baseURL }) => {
 	await phase(page, baseURL);
 	await page.setViewportSize({ width: 390, height: 850 });
